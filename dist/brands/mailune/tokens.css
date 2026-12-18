@@ -37,6 +37,7 @@
   --pyr-mark-tile-rgb: 31 31 28;
   --mailune-accent-bright: #4C7AAD;
   --mailune-stage: #E8E2D8;
+  --pyr-ring: 0 0 0 2px var(--pyr-bg), 0 0 0 4px var(--pyr-focus, var(--pyr-accent));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -66,6 +67,7 @@
     --pyr-mark-tile-rgb: 31 31 28;
     --mailune-accent-bright: #B7D0E8;
     --mailune-stage: #171714;
+    --pyr-ring: 0 0 0 2px var(--pyr-bg), 0 0 0 4px var(--pyr-focus, var(--pyr-accent));
   }
 }
 
@@ -96,4 +98,5 @@
   --pyr-mark-tile-rgb: 31 31 28;
   --mailune-accent-bright: #B7D0E8;
   --mailune-stage: #171714;
+  --pyr-ring: 0 0 0 2px var(--pyr-bg), 0 0 0 4px var(--pyr-focus, var(--pyr-accent));
 }
