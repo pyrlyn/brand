@@ -1,10 +1,17 @@
+---
+title: Pyrlyn design guidelines
+tags:
+  - brand
+  - spec
+---
+
 # Pyrlyn design guidelines
 
-- [Base layer](base/DESIGN.md): type, space, radii, motion, interaction, semantic colour roles,
+- [[base/DESIGN|Base layer]]: type, space, radii, motion, interaction, semantic colour roles,
   components, icons. Shared by every brand.
 - Brandbooks (only their deltas) live with each product: the token CLI,
   the package manager, the coding agent
-  (`brand/` in each product repo). [Mailune](brands/mailune/DESIGN.md) is built in this repo.
+  (`brand/` in each product repo). [[brands/mailune/DESIGN|Mailune]] is built in this repo.
 - Landing web theme: [`themes/landing/`](themes/landing/) (see README).
 
 ## Pyrlyn logo

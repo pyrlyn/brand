@@ -1,3 +1,10 @@
+---
+title: "Card, panel, glass"
+tags:
+  - brand
+  - spec
+---
+
 # Card, panel, glass
 
 `.pyr-card`: bg `surface`, 1px `border`, radius `radius-lg` 10px, padding `space-4`, shadow `e1`.

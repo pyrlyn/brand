@@ -1,3 +1,10 @@
+---
+title: Navigation
+tags:
+  - brand
+  - spec
+---
+
 # Navigation
 
 `<nav class="pyr-nav">` with `<a class="pyr-nav-item" aria-current="page">`.

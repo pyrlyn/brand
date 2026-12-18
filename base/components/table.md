@@ -1,3 +1,10 @@
+---
+title: Table / list rows
+tags:
+  - brand
+  - spec
+---
+
 # Table / list rows
 
 `<table class="pyr-table">`, numbers in `.pyr-num` (right-aligned, tabular).
