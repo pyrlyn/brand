@@ -1,3 +1,10 @@
+---
+title: Switch
+tags:
+  - brand
+  - spec
+---
+
 # Switch
 
 `<button class="pyr-switch" role="switch" aria-checked="true|false" aria-label="…">`

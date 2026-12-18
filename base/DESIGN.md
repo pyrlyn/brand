@@ -1,3 +1,10 @@
+---
+title: Pyrlyn base design guidelines
+tags:
+  - brand
+  - spec
+---
+
 # Pyrlyn base design guidelines
 
 The shared layer every Pyrlyn brand builds on: type, shape, space, depth, motion, interaction and
@@ -5,7 +12,7 @@ icons. Values live in [`tokens.json`](tokens.json) (built to `dist/base/tokens.c
 the shared components are in [`components/`](components/). Brand-specific colour and logo rules
 are in each product's brandbook (`brand/DESIGN.md` in the product repo):
 the token CLI, the package manager,
-the coding agent. The Pyrlyn company logo: [../DESIGN.md](../DESIGN.md#pyrlyn-logo).
+the coding agent. The Pyrlyn company logo: [[DESIGN#Pyrlyn logo|../DESIGN.md]].
 
 The values come from the token CLI system (the most complete one; see `brand/sources/` and `brand/PROVENANCE.md` in pyrlyn/rtok).
 

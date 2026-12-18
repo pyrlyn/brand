@@ -1,6 +1,13 @@
+---
+title: Mailune brandbook
+tags:
+  - brand
+  - spec
+---
+
 # Mailune brandbook
 
-Only what is specific to Mailune. Everything else is the [base layer](../../base/DESIGN.md).
+Only what is specific to Mailune. Everything else is the [[base/DESIGN|base layer]].
 Tokens: [`tokens.json`](tokens.json) (extends `base/tokens.json`), built to
 `dist/brands/mailune/tokens.css`. The palette is the macOS shell: paper canvas, ink, seal blue.
 

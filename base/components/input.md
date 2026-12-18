@@ -1,3 +1,10 @@
+---
+title: Input (field)
+tags:
+  - brand
+  - spec
+---
+
 # Input (field)
 
 `<input class="pyr-field">` + optional `<span class="pyr-help">` / `.pyr-help--error`.
