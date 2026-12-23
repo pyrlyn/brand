@@ -12,6 +12,8 @@
 
 - `.pyr-btn--primary:hover` no longer uses the accent at 90% opacity, which let a light surface lighten the
   button: white text on `#2474E0` over white fell from 4.52:1 to 3.83:1. It is now 5.86:1.
+- Mailune sets `accent-fg` (`#2B4E77` on light, `#D9E6F2` on dark). The current nav item on dark rises from
+  3.18:1 to 5.43:1, and the pressed chip on `surface-2` from 4.35:1 to 5.40:1 on light and 7.42:1 on dark.
 
 ## v0.5.0 (2026-10-25)
 
