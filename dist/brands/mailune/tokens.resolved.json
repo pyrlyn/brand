@@ -16,7 +16,9 @@
     "fg-subtle": "#8A847C",
     "accent": "#335C8C",
     "accent-muted": "#D9E6F2",
+    "accent-fg": "#2B4E77",
     "on-accent": "#FFFFFF",
+    "accent-hover": "#2B4E77",
     "mark-tile": "#1F1F1C",
     "accent-bright": "#4C7AAD",
     "stage": "#E8E2D8"
@@ -31,7 +33,9 @@
     "fg-subtle": "#8A847C",
     "accent": "#8FB4D9",
     "accent-muted": "#335C8C",
+    "accent-fg": "#D9E6F2",
     "on-accent": "#1F1F1C",
+    "accent-hover": "#B7D0E8",
     "mark-tile": "#1F1F1C",
     "accent-bright": "#B7D0E8",
     "stage": "#171714"

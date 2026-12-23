@@ -31,8 +31,12 @@
   --pyr-accent-rgb: 51 92 140;
   --pyr-accent-muted: #D9E6F2;
   --pyr-accent-muted-rgb: 217 230 242;
+  --pyr-accent-fg: #2B4E77;
+  --pyr-accent-fg-rgb: 43 78 119;
   --pyr-on-accent: #FFFFFF;
   --pyr-on-accent-rgb: 255 255 255;
+  --pyr-accent-hover: #2B4E77;
+  --pyr-accent-hover-rgb: 43 78 119;
   --pyr-mark-tile: #1F1F1C;
   --pyr-mark-tile-rgb: 31 31 28;
   --mailune-accent-bright: #4C7AAD;
@@ -61,8 +65,12 @@
     --pyr-accent-rgb: 143 180 217;
     --pyr-accent-muted: #335C8C;
     --pyr-accent-muted-rgb: 51 92 140;
+    --pyr-accent-fg: #D9E6F2;
+    --pyr-accent-fg-rgb: 217 230 242;
     --pyr-on-accent: #1F1F1C;
     --pyr-on-accent-rgb: 31 31 28;
+    --pyr-accent-hover: #B7D0E8;
+    --pyr-accent-hover-rgb: 183 208 232;
     --pyr-mark-tile: #1F1F1C;
     --pyr-mark-tile-rgb: 31 31 28;
     --mailune-accent-bright: #B7D0E8;
@@ -92,8 +100,12 @@
   --pyr-accent-rgb: 143 180 217;
   --pyr-accent-muted: #335C8C;
   --pyr-accent-muted-rgb: 51 92 140;
+  --pyr-accent-fg: #D9E6F2;
+  --pyr-accent-fg-rgb: 217 230 242;
   --pyr-on-accent: #1F1F1C;
   --pyr-on-accent-rgb: 31 31 28;
+  --pyr-accent-hover: #B7D0E8;
+  --pyr-accent-hover-rgb: 183 208 232;
   --pyr-mark-tile: #1F1F1C;
   --pyr-mark-tile-rgb: 31 31 28;
   --mailune-accent-bright: #B7D0E8;

@@ -16,13 +16,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "26"
       # Regenerates dist/ in memory and fails if the committed dist/ differs, a file in dist/ is
       # no longer produced, or an "exports"/"bin" target in package.json is missing.
       - name: dist/ is up to date
         run: node build.mjs --check
+      - name: Tests
+        run: npm test
       - name: Checksums match
         run: sha256sum -c SHA256SUMS --quiet
       - name: Import paths resolve to packed files
@@ -39,8 +41,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: "2026.11.14"
+          version: "2026.12.10"
           install_args: github:jdx/jactionlint@2.0.2
       - run: jactionlint --color
