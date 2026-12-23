@@ -14,6 +14,8 @@ A sealed envelope on warm paper. Flat, quiet, no gradient.
 - Accent: seal blue `#335C8C` on light, `#8FB4D9` on dark.
 - Primary button hover (`accent-hover`): `accent-bright` on dark, the darker `#2B4E77` on light, because white
   text on the light `accent-bright` is only 4.47:1.
+- Accent text (`accent-fg`: pressed chip, info pill, current nav item): `#2B4E77` on light, `#D9E6F2` on dark.
+  The plain accent is too close to its own tints there (3.18:1 on the dark `accent-muted`).
 - Mark tile is always ink `#1F1F1C` so the paper envelope stays legible on both canvases.
 - Paper `#F5F2ED` is the envelope and the light page ground.
 - Role extras kept as `--mailune-*`: `accent-bright`, `stage`.

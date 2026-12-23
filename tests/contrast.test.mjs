@@ -69,7 +69,13 @@ for (const [name, t] of [...themes, ["mid-tone accent", midTone]]) {
 }
 
 for (const [name, t] of themes) {
-  test(`${name}: text on translucent accent tints passes AA on bg and surface`, () => {
+  test(`${name}: the current nav item passes AA`, () => {
+    assert.match(css, /\.pyr-nav-item\[aria-current="page"\] \{ background: var\(--pyr-accent-muted\); color: var\(--pyr-accent-fg,/);
+    const ratio = contrast(t["accent-muted"], t["accent-fg"]);
+    assert.ok(ratio >= AA, ratio.toFixed(2));
+  });
+
+  test(`${name}: text on translucent accent tints passes AA on bg, surface and surface-2`, () => {
     for (const [selector, text] of [
       [".pyr-chip[aria-pressed=\"true\"]", "accent-fg"],
       [".pyr-pill--info", "accent-fg"],
@@ -78,7 +84,7 @@ for (const [name, t] of themes) {
       const rule = css.split("\n").find((l) => l.startsWith(`${selector} {`));
       const alpha = Number(rule?.match(/background: rgb\(var\(--pyr-accent-rgb\) \/ ([\d.]+)\)/)?.[1]);
       assert.ok(alpha > 0, `no accent tint in ${selector}`);
-      for (const ground of ["bg", "surface"]) {
+      for (const ground of ["bg", "surface", "surface-2"]) {
         const ratio = contrast(mix(t.accent, t[ground], alpha), t[text]);
         assert.ok(ratio >= AA, `${selector} on ${ground}: ${ratio.toFixed(2)}`);
       }
