@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Optional colour role `accent-hover` (`--pyr-accent-hover`), the hover background of `.pyr-btn--primary`.
+  By default it is the accent mixed 15% away from `on-accent`. Mailune sets it
+  to `#2B4E77` on light and to `accent-bright` on dark.
+
+### Fixed
+
+- `.pyr-btn--primary:hover` no longer uses the accent at 90% opacity, which let a light surface lighten the
+  button: white text on `#2474E0` over white fell from 4.52:1 to 3.83:1. It is now 5.86:1.
+
 ## v0.5.0 (2026-10-25)
 
 Changes since the `v0.4.0` tag. Consumers upgrading from v0.2.0: `@pyrlyn/brand/tokens.css` (the old rtok pack) is no longer

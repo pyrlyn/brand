@@ -38,7 +38,12 @@
 .pyr-btn:active { transform: translateY(1px); }
 .pyr-btn:disabled, .pyr-btn[aria-disabled="true"] { opacity: var(--pyr-opacity-disabled); cursor: not-allowed; background: var(--pyr-surface-2); border-color: var(--pyr-border); transform: none; }
 .pyr-btn--primary { background: var(--pyr-accent); color: var(--pyr-on-accent); border-color: transparent; }
-.pyr-btn--primary:hover { background: rgb(var(--pyr-accent-rgb) / 0.9); border-color: transparent; }
+/* The default --pyr-accent-hover mixes the accent away from its text colour, so hover never lowers the contrast.
+ * It needs relative colours; without them the button keeps the accent unless the brand sets the role. */
+.pyr-btn--primary:hover { background: var(--pyr-accent-hover, var(--pyr-accent)); border-color: transparent; }
+@supports (color: rgb(from white calc(255 - r) g b)) {
+  .pyr-btn--primary:hover { background: var(--pyr-accent-hover); }
+}
 .pyr-btn--primary:disabled, .pyr-btn--primary[aria-disabled="true"] { background: var(--pyr-accent); border-color: transparent; }
 .pyr-btn--ghost { background: transparent; border-color: transparent; color: var(--pyr-fg-muted); }
 .pyr-btn--ghost:hover { background: var(--pyr-surface-2); border-color: transparent; color: var(--pyr-fg); }

@@ -17,11 +17,14 @@ in its pack's `brand/dist/tokens.css`, so the base components work with any bran
 - Core (every theme of every brand): `bg`, `surface`, `surface-2`, `border`, `fg`, `fg-muted`,
   `fg-subtle`, `accent`, `accent-muted` (accent wash), `mark-tile`.
 - Optional, with fallbacks: `surface-3` → `surface-2`, `border-strong` → `border`, `accent-fg` →
-  `accent`, `on-accent` → `bg`, `focus` → `accent`, `selection` → `accent-muted`, `delta`/`delta-fg`
-  → `accent`, `danger`/`success`/`warn` (+ `-fg`) → `fg`, `shine` → white, `glass-alpha` → 1,
+  `accent`, `on-accent` → `bg`, `accent-hover` → `accent` mixed 15% away from `on-accent`,
+  `focus` → `accent`, `selection` → `accent-muted`, `delta`/`delta-fg` → `accent`, `danger`/`success`/`warn` (+ `-fg`) → `fg`, `shine` → white, `glass-alpha` → 1,
   `shadow-e1`…`e3` → none. A brand that uses a status state (danger, warn …) should define it.
 - Opaque roles also get `--pyr-<role>-rgb` (`r g b`) for alpha mixes: `rgb(var(--pyr-accent-rgb) / .15)`.
 - Every brand also gets `--pyr-ring` (2px `bg` gap + 2px `focus` stroke).
+- Text on a filled accent keeps at least 4.5:1 at rest and on hover. A brand that sets `accent-hover` must
+  set it in every theme (a nested theme inherits what it does not set) and check it against `on-accent`.
+  Do not lighten the accent with alpha: the surface behind it shows through.
 
 ## Type
 
