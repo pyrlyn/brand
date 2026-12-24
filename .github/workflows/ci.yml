@@ -1,3 +1,9 @@
+# Order: the workflow lint and the checks of the generated files, then the tests, then SonarCloud
+# (sonarcloud.yml). A failed job stops the rest.
+# A pull request starts CI once, when it is opened or marked ready for review; drafts and later
+# pushes start nothing. Comment `/ci` or `run ci` on the pull request to run it for the last commit
+# (ci-command.yml). GitHub does not count such a run on the pull request, so `manual-result` copies
+# its result to the commit.
 name: CI
 
 on:
@@ -5,13 +11,26 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, reopened, ready_for_review]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# A push gets its own group, so every commit on main gets a run. A pull request and the manual runs
+# on its branch share a group, so a new run replaces the old one.
+concurrency:
+  group: ci-${{ github.event_name == 'push' && github.sha || github.event.pull_request.head.label || format('{0}:{1}', github.repository_owner, github.ref_name) }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
 jobs:
-  build:
+  dist:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write # stop the run when this job fails
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,10 +42,25 @@ jobs:
       # no longer produced, or an "exports"/"bin" target in package.json is missing.
       - name: dist/ is up to date
         run: node build.mjs --check
-      - name: Tests
-        run: npm test
       - name: Checksums match
         run: sha256sum -c SHA256SUMS --quiet
+
+      - if: failure()
+        uses: pyrlyn/ci/.github/actions/stop-run@6ef9d2e4bb1b1e1bcd3b33fad962d0de7e29d106
+
+  build:
+    needs: [dist, jactionlint]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26"
+      - name: Tests
+        run: npm test
       - name: Import paths resolve to packed files
         run: |
           npm pack --dry-run --json > "$RUNNER_TEMP/pack.json"
@@ -35,8 +69,12 @@ jobs:
   # jactionlint (https://github.com/jdx/jactionlint) with .github/jactionlint.yaml (default
   # profile, `baseline: auto`). shellcheck comes from the runner image.
   jactionlint:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write # stop the run when this job fails
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,3 +84,24 @@ jobs:
           version: "2026.12.10"
           install_args: github:jdx/jactionlint@2.0.2
       - run: jactionlint --color
+
+      - if: failure()
+        uses: pyrlyn/ci/.github/actions/stop-run@6ef9d2e4bb1b1e1bcd3b33fad962d0de7e29d106
+
+  sonar:
+    needs: build
+    permissions:
+      contents: read
+    uses: ./.github/workflows/sonarcloud.yml
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  manual-result:
+    name: manual result
+    needs: [dist, jactionlint, build, sonar]
+    if: always() && github.event_name == 'workflow_dispatch'
+    permissions:
+      statuses: write
+    uses: pyrlyn/ci/.github/workflows/ci-report.yml@6ef9d2e4bb1b1e1bcd3b33fad962d0de7e29d106
+    with:
+      needs: ${{ toJSON(needs) }}
