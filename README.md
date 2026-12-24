@@ -13,7 +13,9 @@ Brand system for [github.com/pyrlyn](https://github.com/pyrlyn), as the npm pack
 
 Everything in `dist/` is generated or copied by `node build.mjs` (Node ≥ 18, no dependencies) and
 is committed, so a git install needs no build step. CI (`.github/workflows/ci.yml`) runs
-`node build.mjs --check`, the checksum check and the import-path check.
+`node build.mjs --check`, the checksum check and the workflow lint, then the tests and the import-path
+check, then SonarCloud. A pull request starts it once, when it is opened or marked ready for review;
+comment `/ci` or `run ci` on the pull request to run it for the last commit.
 
 ## Product brand packs
 
