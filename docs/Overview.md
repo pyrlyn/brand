@@ -33,9 +33,9 @@ published to the npm registry: consumers install it from git at a tag.
 
 ## Current state
 
-The package version is 0.5.0 and the repository has the tags `v0.2.0` to `v0.5.0`. Everything
-described in [[Architecture]] and [[Modules]] exists and is checked by CI. `dist/` is committed, so
-a git install needs no build step.
+The version is in [package.json](../package.json), and each release has a git tag and an entry in
+[CHANGELOG.md](../CHANGELOG.md). Everything described in [[Architecture]] and [[Modules]] exists and
+is checked by CI. `dist/` is committed, so a git install needs no build step.
 
 Open work is listed in [plan.md](../plan.md). [ideas.md](../ideas.md) holds ideas that are not
 approved, including publishing the package to npm.

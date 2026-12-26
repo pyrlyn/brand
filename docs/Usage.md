@@ -12,8 +12,10 @@ tags:
 The package is installed from git at a tag:
 
 ```sh
-npm install github:pyrlyn/brand#v0.5.0
+npm install github:pyrlyn/brand#vX.Y.Z
 ```
+
+Use the newest tag; [CHANGELOG.md](../CHANGELOG.md) lists them.
 
 `dist/` is committed, so nothing is built on install and there is no postinstall hook.
 
@@ -99,9 +101,12 @@ pyrlyn-brand-copy <dest> [set ...] [--favicon <set>/<file>]
 - `--favicon <set>/<file>`: also copies that file to `<dest>/favicon` with the source file's
   extension. The file must be a regular file inside the set's folder.
 
-The command prints the number of files copied. It exits with status 2 when the destination or
-the `--favicon` value is missing, and with status 1 for an unknown set, an invalid or missing
-favicon file, or when there is nothing to copy.
+- `--help`, `-h`: prints the usage line and copies nothing.
+
+Only image files are copied; a `README.md` next to them stays behind. The command prints the
+number of files copied. It exits with status 2 when the destination or the `--favicon` value is
+missing or an option is unknown, and with status 1 for an unknown set, an invalid or missing
+favicon file, a destination it cannot write to, or when there is nothing to copy.
 
 Run it from the site's own scripts and git-ignore the output:
 
@@ -112,10 +117,6 @@ Run it from the site's own scripts and git-ignore the output:
   "prebuild": "npm run brand"
 }
 ```
-
-> [!note]
-> `logo/pyrlyn/README.md` is copied into `dist/logo/pyrlyn/`, so the `pyrlyn` set also places a
-> `README.md` in the destination. Task T2 in [plan.md](../plan.md) tracks removing it.
 
 ## Updating
 

@@ -43,7 +43,8 @@ npm test    # node --test tests/*.test.mjs
 ```
 
 The tests cover the pure decisions in `build.mjs`, `bin/pyrlyn-brand-copy.mjs` and
-`scripts/check-pack.mjs`. They do not snapshot `dist/`.
+`scripts/check-pack.mjs`, run the copy command as a process, and check text contrast in the built
+Mailune theme. They do not snapshot `dist/`.
 
 ## Lint
 
@@ -58,19 +59,21 @@ the default profile and the baseline in `.github/jactionlint-baseline.json`.
 
 ## What CI runs
 
-[`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs on pushes to `main` and on pull
-requests against `main`. It has two jobs.
+[`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs on pushes to `main` and once per
+pull request against `main`, when it is opened, reopened or marked ready for review. Drafts and
+later pushes start nothing. To run it again for the last commit, someone with write access
+comments `/ci` or `run ci` on the pull request
+([`ci-command.yml`](../.github/workflows/ci-command.yml)); the `manual result` job then copies the
+outcome of that run to the commit.
 
-`build`:
+The jobs run in this order, and a failure stops the rest:
 
-1. `node build.mjs --check`
-2. `sha256sum -c SHA256SUMS --quiet`
-3. `npm pack --dry-run --json`, then `node scripts/check-pack.mjs` on its output
-
-`jactionlint`: installs jactionlint through mise and runs `jactionlint --color`.
-
-> [!note]
-> The workflow does not run `npm test`. Run the tests locally before opening a pull request.
+1. `dist`: `node build.mjs --check`, then `sha256sum -c SHA256SUMS --quiet`. Next to it
+   `jactionlint` lints the workflows.
+2. `build`: `npm test`, then `npm pack --dry-run --json` and `node scripts/check-pack.mjs` on its
+   output.
+3. `sonar`: the SonarCloud scan in
+   [`sonarcloud.yml`](../.github/workflows/sonarcloud.yml).
 
 ## Regenerating the logo files
 

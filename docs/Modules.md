@@ -70,8 +70,9 @@ destination folder. Exports `parseCopyArgs`, `selectSets`, `unknownSetMessage` a
 
 Tests for Node's built-in runner: the pure helpers of `build.mjs` (`build.test.mjs`), the pack
 check (`check-pack.test.mjs`), the argument parsing of the copy command (`copy-args.test.mjs`),
-the copy command run as a process (`copy-cli.test.mjs`) and the command run from a packed
-tarball (`packed-cli.test.mjs`).
+the copy command run as a process (`copy-cli.test.mjs`), the command run from a packed tarball
+(`packed-cli.test.mjs`), text contrast of the Mailune theme (`contrast.test.mjs`), and the
+option handling, copied files and focus ring (`qa-sweep-regression.test.mjs`).
 
 ## `dist/`
 
