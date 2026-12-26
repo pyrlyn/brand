@@ -1,3 +1,10 @@
+---
+title: Chip (filter toggle)
+tags:
+  - brand
+  - spec
+---
+
 # Chip (filter toggle)
 
 `<button class="pyr-chip" aria-pressed="true|false">`

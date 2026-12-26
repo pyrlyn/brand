@@ -1,3 +1,10 @@
+---
+title: Button
+tags:
+  - brand
+  - spec
+---
+
 # Button
 
 `<button class="pyr-btn">` · variants `--primary`, `--ghost`, `--danger`, `--icon`.

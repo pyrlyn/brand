@@ -1,3 +1,10 @@
+---
+title: Status pill
+tags:
+  - brand
+  - spec
+---
+
 # Status pill
 
 `<span class="pyr-pill pyr-pill--ok|warn|fail|info">` (plain `.pyr-pill` = muted).
