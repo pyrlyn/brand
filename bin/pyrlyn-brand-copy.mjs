@@ -51,8 +51,22 @@ export function faviconParts(favicon) {
   return { set, file: rest.join("/") };
 }
 
+// Logo sets also hold docs (logo/pyrlyn/README.md); only image assets belong in a public folder.
+export const isLogoAsset = (name) => /\.(svg|png|gif|ico|webp|jpe?g|avif)$/i.test(name);
+
 if (ranAsScript(import.meta.url)) {
-  const parsed = parseCopyArgs(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  if (argv.includes("--help") || argv.includes("-h")) {
+    console.log("usage: pyrlyn-brand-copy <dest> [set ...] [--favicon <set>/<file>]");
+    process.exit(0);
+  }
+  const unknownOption = argv.find((a) => a.startsWith("-") && a !== "--favicon");
+  if (unknownOption) {
+    console.error(`unknown option: ${unknownOption}`);
+    console.error("usage: pyrlyn-brand-copy <dest> [set ...] [--favicon <set>/<file>]");
+    process.exit(2);
+  }
+  const parsed = parseCopyArgs(argv);
   if (!parsed) {
     console.error("usage: pyrlyn-brand-copy <dest> [set ...] [--favicon <set>/<file>]");
     process.exit(2);
@@ -82,12 +96,27 @@ if (ranAsScript(import.meta.url)) {
     const message = unknownSetMessage(set, all);
     if (message) { console.error(message); process.exit(1); }
     const to = resolve(dest, set);
-    mkdirSync(to, { recursive: true });
-    for (const f of readdirSync(SETS[set])) { copyFileSync(join(SETS[set], f), join(to, f)); n++; }
+    try {
+      mkdirSync(to, { recursive: true });
+      for (const f of readdirSync(SETS[set])) {
+        if (!isLogoAsset(f) || !statSync(join(SETS[set], f)).isFile()) continue;
+        copyFileSync(join(SETS[set], f), join(to, f));
+        n++;
+      }
+    } catch (e) {
+      console.error(`cannot write ${to}: ${e.code ?? e.message}`);
+      process.exit(1);
+    }
   }
   if (faviconSource) {
-    mkdirSync(resolve(dest), { recursive: true });
-    copyFileSync(faviconSource, resolve(dest, `favicon${extname(faviconSource)}`));
+    const faviconDest = resolve(dest, `favicon${extname(faviconSource)}`);
+    try {
+      mkdirSync(resolve(dest), { recursive: true });
+      copyFileSync(faviconSource, faviconDest);
+    } catch (e) {
+      console.error(`cannot write ${faviconDest}: ${e.code ?? e.message}`);
+      process.exit(1);
+    }
     n++;
   }
   if (n === 0) { console.error("no logo files to copy; rebuild or reinstall the package"); process.exit(1); }

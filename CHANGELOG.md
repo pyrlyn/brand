@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.6.0 (2026-12-23)
+
+Changes since the `v0.5.0` tag. A brand that sets `accent-hover` must set it in every theme.
+
+### Added
+
+- Optional colour role `accent-hover` (`--pyr-accent-hover`), the hover background of `.pyr-btn--primary`.
+  By default it is the accent mixed 15% away from `on-accent`. Mailune sets it
+  to `#2B4E77` on light and to `accent-bright` on dark.
+- `pyrlyn-brand-copy --help` and `-h` print the usage.
+
+### Changed
+
+- `pyrlyn-brand-copy` copies image files only (no longer the logo set's `README.md`), rejects unknown options
+  with exit code 2, and reports a destination it cannot write to without a stack trace.
+
+### Fixed
+
+- `.pyr-btn--primary:hover` no longer uses the accent at 90% opacity, which let a light surface lighten the
+  button: white text on `#2474E0` over white fell from 4.52:1 to 3.83:1. It is now 5.86:1.
+- Mailune sets `accent-fg` (`#2B4E77` on light, `#D9E6F2` on dark). The current nav item on dark rises from
+  3.18:1 to 5.43:1, and the pressed chip on `surface-2` from 4.35:1 to 5.40:1 on light and 7.42:1 on dark.
+- Mailune defines `--pyr-ring` in every theme, so the base components show their focus ring again.
+
 ## v0.5.0 (2026-10-25)
 
 Changes since the `v0.4.0` tag. Consumers upgrading from v0.2.0: `@pyrlyn/brand/tokens.css` (the old rtok pack) is no longer

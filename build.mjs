@@ -180,6 +180,9 @@ const mblock = (th, indent = "  ") => {
     l.push(`${indent}${varName}: ${v};`);
     if (isRole(k) && typeof v === "string" && /^#[0-9A-F]{6}$/.test(v)) l.push(`${indent}${varName}-rgb: ${rgbChannels(v)};`);
   }
+  // Focus ring of the base components (.pyr-*:focus-visible), defined in every brand theme block.
+  const ring = "0 0 0 2px var(--pyr-bg), 0 0 0 4px var(--pyr-focus, var(--pyr-accent))";
+  l.push(`${indent}--pyr-ring: ${ring};`);
   return l.join("\n");
 };
 const mconsts = tokens(mailune.brand ?? {}).map(([k, t]) => `  --mailune-brand-${k}: ${mres(t.$value)};`);

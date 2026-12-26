@@ -13,7 +13,9 @@ Brand system for [github.com/pyrlyn](https://github.com/pyrlyn), as the npm pack
 
 Everything in `dist/` is generated or copied by `node build.mjs` (Node ≥ 18, no dependencies) and
 is committed, so a git install needs no build step. CI (`.github/workflows/ci.yml`) runs
-`node build.mjs --check`, the checksum check and the import-path check.
+`node build.mjs --check`, the checksum check and the workflow lint, then the tests and the import-path
+check, then SonarCloud. A pull request starts it once, when it is opened or marked ready for review;
+comment `/ci` or `run ci` on the pull request to run it for the last commit.
 
 ## Product brand packs
 
@@ -29,7 +31,7 @@ The product brandbooks moved out of this repo in v0.4.0. Each product keeps its 
 
 A pack inherits the base from here:
 
-- its `brand/package.json` pins this package, e.g. `"@pyrlyn/brand": "github:pyrlyn/brand#v0.5.0"`;
+- its `brand/package.json` pins this package, e.g. `"@pyrlyn/brand": "github:pyrlyn/brand#v0.6.0"`;
 - its `tokens.json` sets `"$extends": "@pyrlyn/brand/base/tokens.json"` and fills the colour roles
   per theme, plus the product's own `--<brand>-*` tokens;
 - its `build.mjs` writes `brand/dist/tokens.css`, which starts with
@@ -127,7 +129,7 @@ layout CSS. Fonts are the consumer's: the theme names Inter (the landing self-ho
 ## Reuse in another site
 
 ```sh
-npm install github:pyrlyn/brand#v0.5.0
+npm install github:pyrlyn/brand#v0.6.0
 ```
 
 ```css
