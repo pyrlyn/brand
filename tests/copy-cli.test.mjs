@@ -33,6 +33,33 @@ for (const favicon of ["demo/../../../private.txt", "demo/", "demo//icon.svg", "
   });
 }
 
+test("CLI refuses a favicon that is not an image, such as the set's README", (t) => {
+  const { dir, run } = fixture(t);
+  writeFileSync(join(dir, "dist/logo/demo/README.md"), "# demo");
+  const result = run("--favicon", "demo/README.md");
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /invalid favicon/);
+  assert.equal(existsSync(join(dir, "public")), false);
+});
+
+test("CLI refuses a favicon image name that links to a file that is not an image", (t) => {
+  const { dir, run } = fixture(t);
+  writeFileSync(join(dir, "dist/logo/demo/notes.txt"), "notes");
+  symlinkSync(join(dir, "dist/logo/demo/notes.txt"), join(dir, "dist/logo/demo/linked.svg"));
+  const result = run("--favicon", "demo/linked.svg");
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /invalid favicon/);
+  assert.equal(existsSync(join(dir, "public")), false);
+});
+
+test("CLI checks every set before it copies any", (t) => {
+  const { dir, run } = fixture(t);
+  const result = run("demo", "missing");
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /unknown logo set "missing"/);
+  assert.equal(existsSync(join(dir, "public")), false);
+});
+
 test("CLI refuses a favicon symlink outside the logo set", (t) => {
   const { dir, run } = fixture(t);
   symlinkSync(join(dir, "private.txt"), join(dir, "dist/logo/demo/escape.txt"));
