@@ -6,9 +6,9 @@
 //   pyrlyn-brand-copy <dest> [set ...] [--favicon <set>/<file>]
 //
 //   <dest>     target folder; each set lands in <dest>/<set>/ (created if missing)
-//   set        logo sets: pyrlyn, listepo (dist/logo/<set>/) and the brands the token CLI, the package manager, the coding agent
+//   set        logo sets: pyrlyn, listepo (dist/logo/<set>/) and the brands built here, mailune
 //              (dist/brands/<brand>/logo/); default: all
-//   --favicon  also copy dist/logo/<set>/<file> to <dest>/favicon.svg (or .png, by the source extension)
+//   --favicon  also copy the image <set>/<file> to <dest>/favicon.svg (or .png, by the source extension)
 //
 // Example (package.json): "prebuild": "pyrlyn-brand-copy public pyrlyn --favicon listepo/listepo-favicon.svg"
 import { copyFileSync, mkdirSync, readdirSync, statSync, existsSync, realpathSync } from "node:fs";
@@ -77,24 +77,27 @@ if (ranAsScript(import.meta.url)) {
   let faviconSource;
   if (favicon) {
     const parts = faviconParts(favicon);
-    if (!parts || !Object.hasOwn(SETS, parts.set)) {
+    if (!parts || !Object.hasOwn(SETS, parts.set) || !isLogoAsset(parts.file)) {
       console.error(`invalid favicon: ${favicon}`); process.exit(1);
     }
     try {
       const base = realpathSync(SETS[parts.set]);
       faviconSource = realpathSync(join(base, parts.file));
       const rel = relative(base, faviconSource);
-      if (!rel || rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel) || !statSync(faviconSource).isFile()) {
+      if (!rel || rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel) || !isLogoAsset(faviconSource) || !statSync(faviconSource).isFile()) {
         console.error(`invalid favicon: ${favicon}`); process.exit(1);
       }
     } catch {
       console.error(`no such logo file: ${favicon}`); process.exit(1);
     }
   }
-  let n = 0;
+  // Check every set before the first copy, so a typo leaves no half-filled destination.
   for (const set of sets) {
     const message = unknownSetMessage(set, all);
     if (message) { console.error(message); process.exit(1); }
+  }
+  let n = 0;
+  for (const set of sets) {
     const to = resolve(dest, set);
     try {
       mkdirSync(to, { recursive: true });
