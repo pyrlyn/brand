@@ -94,7 +94,7 @@ workflows: ci: {
 			}, {
 				uses: shared.#Actions.mise.ref
 				with: {
-					version:      "2026.12.10"
+					version:      "2026.12.14"
 					install_args: "github:jdx/jactionlint@2.0.2"
 				}
 			}, {
