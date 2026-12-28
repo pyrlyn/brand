@@ -1,0 +1,23 @@
+---
+// AVIF + WebP picture for art in public/images/<dir>/<name>-<w>.{avif,webp}; nothing when the art is missing.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { esc } from "../lib/html.ts";
+interface Props {
+  dir: string; name: string; widths: number[]; sizes: string; w: number; h: number;
+  alt?: string; cls?: string; eager?: boolean;
+  /** Site URL of public/images, for a site under a base path. */
+  imagesUrl?: string;
+}
+const { dir, name, widths, sizes, w, h, alt = "", cls, eager = false, imagesUrl = "/images" } = Astro.props;
+const FORMATS = ["avif", "webp"];
+const has = widths.every((x) => FORMATS.every((ext) => existsSync(join(process.cwd(), "public", "images", dir, `${name}-${x}.${ext}`))));
+const src = (x: number, ext: string) => `${imagesUrl}/${dir}/${name}-${x}.${ext}`;
+const set = (ext: string) => widths.map((x) => `${src(x, ext)} ${x}w`).join(", ");
+const last = widths[widths.length - 1];
+const img = `<img src="${esc(src(last, "webp"))}" alt="${esc(alt)}" srcset="${esc(set("webp"))}" sizes="${esc(sizes)}" width="${w}" height="${h}" loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}>`;
+const html = has
+  ? `<picture${cls ? ` class="${esc(cls)}"` : ""}${alt ? "" : ' aria-hidden="true"'}><source type="image/avif" srcset="${esc(set("avif"))}" sizes="${esc(sizes)}">${img}</picture>`
+  : "";
+---
+<Fragment set:html={html} />

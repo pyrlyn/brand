@@ -1,0 +1,16 @@
+---
+// Closing call to action: title, text, buttons (slot "actions") and optional art (slot "art").
+interface Props {
+  /** Id of the h2, for the section's aria-labelledby. */
+  id: string;
+  title: string;
+  text: string;
+}
+const { id, title, text } = Astro.props;
+const withArt = Astro.slots.has("art");
+---
+<div class={withArt ? "cta cta--prop glass glass--thick tw:max-[959px]:grid-cols-[minmax(0,1fr)]" : "cta glass glass--thick"}>
+<slot name="art" />
+<div class="cta__copy"><h2 class="h2" id={id}>{title}</h2><p class="muted">{text}</p></div>
+<div class="cta__actions"><slot name="actions" /></div>
+</div>

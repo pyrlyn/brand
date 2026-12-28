@@ -1,0 +1,40 @@
+---
+// Dropdown menu of grouped cards: a native <details> disclosure (works without JS); scripts/chrome.ts adds Esc and
+// outside-click close.
+import { CHEVRON_DOWN } from "../lib/icons.ts";
+interface Item {
+  href: string; title: string; text: string; accent: string;
+  /** Two letters in the coloured square. */
+  mark: string;
+  version?: string;
+  /** Short price line as HTML. */
+  priceHtml?: string;
+  current?: boolean;
+}
+interface Props {
+  label: string;
+  /** Title of the current item, shown beside the label. */
+  current?: string;
+  heading: string;
+  groups: { label: string; items: Item[] }[];
+  foot?: { href: string; label: string; note?: string };
+}
+const { label, current, heading, groups, foot } = Astro.props;
+---
+<details class="menu__details" data-menu="">
+<summary class="menu__trigger tw:max-[459px]:px-2! tw:max-[359px]:px-1!" aria-current={current ? "page" : undefined}>{label}{current && <span class="menu__current">{`· ${current}`}</span>}<Fragment set:html={CHEVRON_DOWN} /></summary>
+<div class="menu__panel glass glass--thick">
+<p class="menu__label">{heading}</p>
+{groups.map((g) => (
+<section class="menu__group" aria-label={g.label}>
+<p class="menu__cat">{g.label}<span>{g.items.length}</span></p>
+<ul class="menu__grid">
+{g.items.map((x) => (
+<li><a href={x.href} class="menu__item shine" style={`--card-accent:${x.accent}`} aria-current={x.current ? "page" : undefined}><span class="menu__mark" aria-hidden="true">{x.mark}</span><span class="menu__text"><strong>{`${x.title} `}{x.version && <span class="menu__ver">{x.version}</span>}</strong><small>{x.text}</small></span>{x.priceHtml && <span class="menu__price" set:html={x.priceHtml} />}</a></li>
+))}
+</ul>
+</section>
+))}
+{foot && <p class="menu__foot"><a href={foot.href}>{foot.label}</a>{foot.note && <span>{foot.note}</span>}</p>}
+</div>
+</details>

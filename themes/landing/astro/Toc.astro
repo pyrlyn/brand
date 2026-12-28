@@ -1,0 +1,6 @@
+---
+// "On this page" list; scripts/docs.ts marks the section being read.
+interface Props { sections: { id: string; text: string }[] }
+const { sections } = Astro.props;
+---
+<aside class="toc" aria-labelledby="toc-title" data-toc=""><p class="toc__title" id="toc-title">On this page</p><ul role="list">{sections.map((t) => <li><a href={`#${t.id}`} data-toc-link="">{t.text}</a></li>)}</ul></aside>

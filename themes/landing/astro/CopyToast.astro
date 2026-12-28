@@ -1,0 +1,6 @@
+---
+// Feedback of the copy buttons: a live region for screen readers and a toast.
+const CHECK = `<svg viewBox="0 0 16 16" width="14" height="14"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+---
+<p class="sr-only" aria-live="polite" data-copy-live=""></p>
+<div class="toast" aria-hidden="true" data-toast=""><Fragment set:html={CHECK} /><span>Copied</span></div>

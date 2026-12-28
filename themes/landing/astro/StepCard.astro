@@ -1,0 +1,7 @@
+---
+// Numbered card for <ol class="steps">; the text is the default slot.
+interface Props { n: number; title: string }
+const { n, title } = Astro.props;
+const DIGITS = 2;
+---
+<li class="card glass step"><span class="step__n" aria-hidden="true">{String(n).padStart(DIGITS, "0")}</span><h3 class="h3">{title}</h3><p><slot /></p></li>

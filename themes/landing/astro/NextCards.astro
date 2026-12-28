@@ -1,0 +1,7 @@
+---
+// Numbered cards that lead to the pages to read next. Needs DOCS_CSS on the page.
+interface Props { links: { href: string; label: string; summary?: string }[] }
+const { links } = Astro.props;
+const DIGITS = 2;
+---
+<ol class="nextcards" role="list">{links.map((l, i) => <li><a href={l.href} class="nextcard glass shine card--lift"><span class="nextcard__n" aria-hidden="true">{String(i + 1).padStart(DIGITS, "0")}</span><strong>{l.label}</strong>{l.summary && <small>{l.summary}</small>}<span class="nextcard__go" aria-hidden="true">Read →</span></a></li>)}</ol>

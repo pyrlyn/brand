@@ -1,0 +1,6 @@
+---
+// Large links in two columns; external ones get rel="noopener" and another arrow.
+interface Props { links: { href: string; label: string; external?: boolean }[] }
+const { links } = Astro.props;
+---
+<ul class="links" role="list">{links.map((l) => <li><a href={l.href} class="glass shine" rel={l.external ? "noopener" : undefined}>{l.label}<span aria-hidden="true">{l.external ? "↗" : "→"}</span></a></li>)}</ul>

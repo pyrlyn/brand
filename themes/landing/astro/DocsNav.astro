@@ -1,0 +1,41 @@
+---
+// Sticky horizontal docs navigation; with many pages it scrolls and gets a section menu. Behaviour in scripts/docs.ts.
+import { CHEVRON_DOWN } from "../lib/icons.ts";
+interface Page { href: string; label: string }
+interface Props {
+  title: string;
+  /** Docs overview page. */
+  home: string;
+  groups: { label: string; pages: Page[] }[];
+  /** The href of the current page (`home` on the overview). */
+  current: string;
+}
+const { title, home, groups, current } = Astro.props;
+/** More tabs than this get the compact scroller and the section menu. */
+const COMPACT_AFTER = 7;
+const MARK_LETTERS = 2;
+const OVERVIEW = "Overview";
+const items = [{ href: home, label: OVERVIEW, group: "" }, ...groups.flatMap((g) => g.pages.map((p) => ({ ...p, group: g.label })))];
+const currentItem = items.find((it) => it.href === current) ?? items[0];
+const compact = items.length > COMPACT_AFTER;
+const here = (href: string) => (href === current ? "page" : undefined);
+---
+<nav class="dnav" aria-label={`${title} documentation`} data-dnav="">
+<div class="dnav__inner">
+<a href={home} class="dnav__brand"><span class="dnav__mark" aria-hidden="true">{title.slice(0, MARK_LETTERS)}</span><span class="dnav__name">{`${title} `}<span>Docs</span></span></a>
+<span class="dnav__sep" aria-hidden="true"></span>
+<div class={compact ? "dnav__scroller dnav__scroller--compact" : "dnav__scroller"} data-dnav-scroller="">
+<ul class="dnav__tabs" role="list">{items.map((it, i) => <li class={i > 1 && it.group !== items[i - 1].group ? "dnav__gap" : undefined}><a href={it.href} class="dnav__tab" aria-current={here(it.href)}>{it.label}</a></li>)}</ul>
+<span class="dnav__indicator" aria-hidden="true"></span>
+</div>
+{compact && (
+<details class="dnav__sections" data-menu="">
+<summary class="dnav__summary"><span class="dnav__summary-k">Section</span>{" "}<span class="dnav__summary-v">{currentItem.label}</span><Fragment set:html={CHEVRON_DOWN} /></summary>
+<div class="dnav__panel glass glass--thick">
+<a href={home} class="dnav__item" aria-current={here(home)}>{OVERVIEW}</a>
+{groups.map((g) => <div class="dnav__group"><p class="dnav__group-label">{g.label}</p>{g.pages.map((p) => <a href={p.href} class="dnav__item" aria-current={here(p.href)}>{p.label}</a>)}</div>)}
+</div>
+</details>
+)}
+</div>
+</nav>

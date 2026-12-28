@@ -2,14 +2,14 @@
 
 Brand system for [github.com/pyrlyn](https://github.com/pyrlyn), as the npm package `@pyrlyn/brand`
 (installed from git). It holds the shared **base layer** that every product brand extends, the
-**Pyrlyn company logo** and the **landing web theme**:
+**Pyrlyn company logo** and the **site theme** (CSS, scripts and Astro components):
 
 - `base/`: shared tokens (type scale, spacing, radii, sizes, breakpoints, motion, opacity, glass
   blur, and the list of semantic colour roles with their fallbacks), IBM Plex Mono, UI icons and the
   plain-CSS components (`.pyr-*`).
 - `logo/pyrlyn/`: the Pyrlyn company logo, see [Pyrlyn logo](#pyrlyn-logo). `logo/listepo/`: the
   legacy listepo path; `listepo-favicon.svg` is now a copy of the Pyrlyn adaptive favicon.
-- `themes/landing/`: the landing web theme, see [Landing web theme](#landing-web-theme).
+- `themes/landing/`: the theme of the Pyrlyn sites, dark and light, see [Site theme](#site-theme).
 
 Everything in `dist/` is generated or copied by `node build.mjs` (Node ≥ 18, no dependencies) and
 is committed, so a git install needs no build step. CI (`.github/workflows/ci.yml`) runs
@@ -54,7 +54,13 @@ base/
 logo/
   pyrlyn/                Pyrlyn company logo (+ _build/ generator)  -> dist/logo/pyrlyn/
   listepo/               legacy listepo tools mark                   -> dist/logo/listepo/
-themes/landing/          landing web theme (tokens, components)      -> dist/landing/
+themes/landing/          theme of the Pyrlyn sites
+  tokens.css             the custom properties                      -> dist/landing/tokens.css
+  components.css         buttons, glass, badges, type               -> dist/landing/components.css
+  site/                  all other CSS, one file per part           -> dist/landing/{site,docs,support,team}.css
+  astro/                 Astro components
+  lib/                   helpers they use: icons, logo, code blocks, head scripts
+  scripts/               browser behaviour, started by scripts/site.ts
 bin/pyrlyn-brand-copy.mjs  copies logo sets into a static folder
 build.mjs                generates dist/, --check for CI
 dist/                    generated (+ dist/fonts.css, the v0.2.0 fonts path)
@@ -68,7 +74,10 @@ dist/                    generated (+ dist/fonts.css, the v0.2.0 fonts path)
 | `base/tokens.json`, `base/tokens.resolved.json` | DTCG source / resolved values |
 | `base/fonts/*`, `base/icons/*` | sources |
 | `logo/pyrlyn/<file>`, `logo/listepo/<file>` | company logo, legacy listepo mark |
-| `landing/tokens.css`, `landing/components.css` | landing web theme |
+| `landing/site.css` | the whole site theme in one file |
+| `landing/docs.css`, `landing/support.css`, `landing/team.css` | page styles, added after `site.css` |
+| `landing/tokens.css`, `landing/components.css` | only the tokens and the basic components, both part of `site.css` |
+| `landing/astro/*`, `landing/lib/*`, `landing/scripts/*` | Astro components, helpers and browser scripts (TypeScript sources, for a Vite or Astro build) |
 | `fonts.css`, `fonts/*`, `icons/ui/*` | v0.2.0 aliases of the base fonts and UI icons |
 
 `base/tokens.css` has no colours: a page loads a product brand's `tokens.css` (which imports the base)
@@ -80,7 +89,7 @@ and then, if wanted, the base fonts and components:
 @import "@pyrlyn/brand/base/components.css";  /* .pyr-btn, .pyr-chip, … in the product's colours */
 ```
 
-The v0.3.0 `brands/*` paths and the legacy the token CLI flat build (`tokens.css`, `components.css`,
+The v0.3.0 `brands/*` paths of the moved packs and the legacy the token CLI flat build (`tokens.css`, `components.css`,
 `tailwind-v4.css`, `tokens.json`, `tokens.resolved.json`, `logo/tokcli/*`, `icons/feature/*`) are gone;
 see [CHANGELOG.md](CHANGELOG.md) for where each one went.
 
@@ -107,35 +116,71 @@ prompt `>_` as a chevron and a blue cursor bar. Product logos stay primary; the 
 - Wordmark: JetBrains Mono 600, outlined to paths (no font needed). Lockup viewBox ratio 109:26.
 - Rules: [DESIGN.md](DESIGN.md#pyrlyn-logo).
 
-## Landing web theme
+## Site theme
 
-`themes/landing/` is the visual identity of the landing. It is not a
-product token set: the names are the landing's own (`--accent`, `--accent-2`, `--accent-light`, `--bg`,
-`--fg`, `--muted`, `--surface*`, `--glass-*`, `--hairline*`, `--blur-*`, `--shadow-*`, `--focus`,
-`--font-sans`, `--font-mono`, `--fs-*`, `--s-1`…`--s-10`, `--r-*`, `--container`, `--ease`). The
-home accent is `#4C8DFF`; product pages override `--accent` / `--accent-2` / `--accent-light` / `--bg`
-on `<html>`.
+`themes/landing/` is the one source of the look and behaviour of the Pyrlyn sites: the landing takes it from here, and
+a new site takes the same. It is not a product token set: the names are the theme's own (`--accent`, `--accent-2`,
+`--accent-light`, `--bg`, `--fg`, `--muted`, `--surface*`, `--glass-*`, `--hairline*`, `--blur-*`, `--shadow-*`,
+`--focus`, `--font-sans`, `--font-mono`, `--fs-*`, `--s-1`…`--s-10`, `--r-*`, `--container`, `--ease`). The home accent
+is `#4C8DFF`; a product page overrides `--accent`, `--accent-2`, `--accent-light` and `--bg` on `<html>`, which
+`SiteShell` does from its `theme` prop.
 
-- `@pyrlyn/brand/landing/tokens.css`: the `:root` tokens.
-- `@pyrlyn/brand/landing/components.css`: `.glass` (+ `--thin`, `--thick`), `.shine`, `.btn`
-  (+ `--lg`, `--block`, `--primary`, `--glass`, `aria-disabled`), `.eyebrow`, `.pill`, `.badge`
-  (+ `--accent`, `--line`, `--version`), `.brand` / `.brand__mark`, `.pyrlyn-by` (+ `--nav`,
-  `--hero`, `--footer`).
+- **Dark and light.** Dark is the default look; `<html data-mode="light">` switches to light. The head script follows
+  the system setting until the visitor uses the toggle, and remembers that choice.
+- **Font.** Satoshi, loaded by `SiteShell` from the Fontshare CDN. Without `SiteShell`, load it yourself or the system
+  font is used.
+- **Without JavaScript** every page still reads and works; `scripts/site.ts` only enhances the markup.
 
-Import order matters: tokens first, then the page reset/background, then the components, then page
-layout CSS. Fonts are the consumer's: the theme names Inter (the landing self-hosts it through
-`@fontsource-variable/inter`) and a system monospace stack.
+| Components (`landing/astro/`) | For |
+|---|---|
+| `SiteShell` | the whole page: head, theme, font, inline CSS, background, skip link |
+| `Header`, `Menu`, `Search`, `ThemeToggle`, `Footer`, `Logo` | the frame around each page |
+| `Breadcrumb`, `SectionHead`, `FeatureCard`, `StepCard`, `Checklist`, `LinkList`, `FaqItem`, `Cta`, `Terminal`, `Picture`, `Icon` | sections of any page |
+| `DocsNav`, `DocsPage`, `Toc`, `Pager`, `CommandStrip`, `StepRail`, `LinkTiles`, `NextCards`, `Callout` | documentation (add `DOCS_CSS`) |
+| `SupportForm`, `TeamPhoto`, `ErrorPage` | support, team, 404 and 500 pages |
+| `MeshBackground`, `CopyToast` | used by `SiteShell` |
+
+Each component states its props at the top of its file. They take plain data and URLs, and know nothing about products.
 
 ## Reuse in another site
 
+The next release is the first with the components; until its tag exists, pin a commit.
+
 ```sh
-npm install github:pyrlyn/brand#v0.6.0
+npm install github:pyrlyn/brand#<tag or commit>
 ```
 
-```css
-@import "@pyrlyn/brand/landing/tokens.css";      /* landing/Pyrlyn web theme */
-@import "@pyrlyn/brand/landing/components.css";
+An Astro page:
+
+```astro
+---
+import Footer from "@pyrlyn/brand/landing/astro/Footer.astro";
+import Header from "@pyrlyn/brand/landing/astro/Header.astro";
+import SiteShell from "@pyrlyn/brand/landing/astro/SiteShell.astro";
+
+const theme = { key: "home", accent: "#4C8DFF", accent2: "#8FB8FF", accentLight: "#2F6BDB", bg: "#07090d" };
+const links = [{ href: "/docs/", label: "Docs" }];
+---
+<SiteShell title="Example" description="What the site is about." siteName="Example" theme={theme}
+  canonical="https://example.com/" ogImage="https://example.com/og.jpg" faviconUrl="/pyrlyn">
+  <Header slot="header" home="/" links={links} />
+  <section class="section container"><h1 class="h2">Hello</h1></section>
+  <Footer slot="footer" home="/" links={links} />
+  <Fragment slot="scripts"><script>
+    import { initSite } from "@pyrlyn/brand/landing/scripts/site.ts";
+    initSite();
+  </script></Fragment>
+</SiteShell>
 ```
+
+A site without Astro takes the CSS and writes the same class names; its own rules go after the theme, page styles last:
+
+```css
+@import "@pyrlyn/brand/landing/site.css";
+@import "@pyrlyn/brand/landing/docs.css"; /* docs pages only */
+```
+
+The logo files work in any bundler:
 
 ```astro
 ---

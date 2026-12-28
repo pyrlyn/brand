@@ -1,0 +1,6 @@
+---
+// Light / dark switch; the choice is kept in localStorage by scripts/chrome.ts.
+import Icon from "./Icon.astro";
+const SIZE = 18;
+---
+<button class="theme-toggle" type="button" data-theme-toggle="" aria-label="Switch to light theme"><span class="theme-toggle__sun"><Icon name="sun" size={SIZE} /></span><span class="theme-toggle__moon"><Icon name="moon" size={SIZE} /></span></button>

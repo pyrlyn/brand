@@ -1,0 +1,23 @@
+---
+// Team: one group photo with numbered pins and a numbered caption of avatars; scripts/team.ts adds the entrance and
+// the parallax. Needs TEAM_CSS on the page.
+interface Member {
+  name: string; role: string;
+  avatar: { src: string; alt: string };
+  /** Pin position in percent of the photo. */
+  x: number; y: number;
+  lead?: boolean;
+  link?: { href: string; label: string };
+}
+interface Props { photo: { src: string; alt: string }; members: Member[] }
+const { photo, members } = Astro.props;
+const PHOTO_W = "1280";
+const PHOTO_H = "720";
+const AVATAR_SIZE = "56";
+const INDEX_DIGITS = 2;
+const pct = (n: number) => n.toFixed(1);
+---
+<figure>
+<div class="team-photo" data-team-photo=""><div class="team-photo__frame" data-team-frame=""><div class="team-photo__layer" data-team-layer=""><img alt={photo.alt} src={photo.src} width={PHOTO_W} height={PHOTO_H} loading="eager" fetchpriority="high" decoding="async">{members.map((m, i) => <span class="team-pin" aria-hidden="true" style={`left:${pct(m.x)}%;top:${pct(m.y)}%`}>{`${i + 1}`}</span>)}</div></div></div>
+<figcaption><ol class="team-list" aria-label="Who is who, left to right">{members.map((m, i) => <li class={m.lead ? "team-card team-card--lead" : "team-card"}><img alt={m.avatar.alt} src={m.avatar.src} width={AVATAR_SIZE} height={AVATAR_SIZE} loading="lazy" decoding="async"><b>{String(i + 1).padStart(INDEX_DIGITS, "0")}</b><strong>{m.name}</strong><span>{m.role}</span>{m.link && <a href={m.link.href} class="team-card__link" rel="noopener">{m.link.label}<span aria-hidden="true">↗</span></a>}</li>)}</ol></figcaption>
+</figure>

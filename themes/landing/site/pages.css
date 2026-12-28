@@ -1,0 +1,225 @@
+/* ---------- Product page title ---------- */
+.p-title {
+  font-family: var(--font-mono);
+  font-size: clamp(3.25rem, 2rem + 6vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -.06em;
+  line-height: .95;
+}
+.p-title span {
+  color: var(--accent);
+  margin-left: -.18em;
+}
+.p-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* ---------- Notes, prose, install, usage, links and license ---------- */
+.note {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  max-width: 64ch;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--muted);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+.note svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent);
+}
+.install-hero {
+  width: 100%;
+  max-width: 560px;
+}
+.install-hero .code {
+  font-size: .78rem;
+}
+.prose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  max-width: 68ch;
+  font-size: var(--fs-lg);
+  line-height: 1.7;
+  color: var(--muted);
+}
+.prose strong {
+  color: var(--fg-strong);
+}
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--accent-line);
+}
+.feature {
+  --card-accent: var(--accent);
+}
+.feature .icon {
+  margin-bottom: var(--s-1);
+}
+.install-grid {
+  display: grid;
+  gap: var(--s-5);
+}
+@media (min-width: 960px) {
+  .install-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: start;
+  }
+}
+.install-card {
+  gap: var(--s-4);
+}
+.install-card .prose {
+  font-size: var(--fs-sm);
+  gap: var(--s-3);
+  max-width: none;
+}
+.install-card .prose p {
+  color: var(--muted);
+}
+.usage {
+  display: grid;
+  gap: var(--s-5);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 960px) {
+  .usage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.usage .card {
+  gap: var(--s-3);
+}
+.usage .card > p {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.links {
+  display: grid;
+  gap: var(--s-2);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--r-md);
+  font-weight: 600;
+  color: var(--fg-strong);
+  font-size: var(--fs-sm);
+}
+.links a span {
+  color: var(--accent);
+}
+.links a:focus-visible {
+  border-radius: var(--r-md);
+}
+.links a {
+  transition: translate .2s ease-out, box-shadow .2s ease-out;
+}
+.links a:hover {
+  translate: 0 -2px;
+  box-shadow: var(--glass-edge), var(--shadow-3), 0 0 0 1px var(--accent-line);
+}
+.nf-links {
+  margin-top: var(--s-7);
+}
+.links a span {
+  transition: transform .2s ease-out;
+}
+.links a:hover span {
+  transform: translate(2px, -2px);
+}
+.license {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+}
+.license ol {
+  display: grid;
+  gap: var(--s-3);
+  counter-reset: l;
+}
+.license li {
+  display: flex;
+  gap: var(--s-3);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.license li::before {
+  counter-increment: l;
+  content: counter(l);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.license strong {
+  color: var(--fg-strong);
+}
+
+/* ---------- Error pages ---------- */
+.err {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-3);
+  min-height: 80dvh;
+  padding: var(--s-8) var(--s-4);
+  text-align: center;
+}
+.err__code {
+  background: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(72px, 14vw, 144px);
+  line-height: 1;
+  letter-spacing: -.05em;
+  color: var(--accent);
+}
+.err--500 .err__code {
+  color: var(--danger);
+}
+.err h1 {
+  margin: 0;
+  font-size: inherit;
+  color: var(--fg-strong);
+}
+.err__text {
+  margin: 0 0 var(--s-4);
+  color: var(--muted);
+}
+

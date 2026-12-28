@@ -1,0 +1,17 @@
+---
+// Site footer: logo, links and a note (default slot).
+import Logo from "./Logo.astro";
+interface Props { home: string; links: { href: string; label: string }[] }
+const { home, links } = Astro.props;
+---
+<footer class="footer container">
+<div class="footer__row">
+<Logo href={home} />
+<nav aria-label="Footer">
+<ul class="footer__links">
+{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+</ul>
+</nav>
+</div>
+{Astro.slots.has("default") && <p><slot /></p>}
+</footer>

@@ -1,0 +1,12 @@
+---
+// Section heading: eyebrow, h2 and an optional lead (default slot). The "flag" slot puts a badge beside the eyebrow.
+interface Props {
+  /** Id of the h2, for the section's aria-labelledby. */
+  id: string;
+  eyebrow: string;
+  title: string;
+  center?: boolean;
+}
+const { id, eyebrow, title, center = false } = Astro.props;
+---
+<header class={center ? "section__head section__head--center" : "section__head"}>{Astro.slots.has("flag") ? <div class="section-flag"><p class="eyebrow">{eyebrow}</p><slot name="flag" /></div> : <p class="eyebrow">{eyebrow}</p>}<h2 class="h2" id={id}>{title}</h2>{Astro.slots.has("default") && <p class="lead"><slot /></p>}</header>

@@ -1,0 +1,8 @@
+---
+// Highlighted note in docs; the text is the default slot. Needs DOCS_CSS on the page.
+import Icon from "./Icon.astro";
+interface Props { kind: "note" | "tip" | "important" | "warning" | "caution"; label: string; class?: string }
+const { kind, label, class: cls } = Astro.props;
+const ICON_SIZE = 16;
+---
+<aside class={["callout", `callout--${kind}`, cls].filter(Boolean).join(" ")}><p class="callout__label"><Icon name="info" size={ICON_SIZE} />{` ${label}`}</p><p><slot /></p></aside>

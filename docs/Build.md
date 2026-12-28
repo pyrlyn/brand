@@ -43,8 +43,13 @@ npm test    # node --test tests/*.test.mjs
 ```
 
 The tests cover the pure decisions in `build.mjs`, `bin/pyrlyn-brand-copy.mjs` and
-`scripts/check-pack.mjs`, run the copy command as a process, and check text contrast in the built
-Mailune theme. They do not snapshot `dist/`.
+`scripts/check-pack.mjs`, run the copy command as a process, check text contrast in the built
+Mailune theme, and check the site theme: the bundle order, that every custom property it reads
+exists, what the components import, and the helpers. They do not snapshot `dist/`. The Astro
+components are compiled by the sites that use them, not here.
+
+The tests import TypeScript sources, so they need a Node that strips types without a flag: 22.18 or
+newer.
 
 ## Lint
 

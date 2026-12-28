@@ -1,0 +1,26 @@
+---
+// Body of a docs page under a DocsNav: a centred column with the pager, and the page's sections beside it when there
+// are enough of them. Needs DOCS_CSS on the page.
+import Pager from "./Pager.astro";
+import Toc from "./Toc.astro";
+interface Link { href: string; label: string }
+interface Props {
+  sections?: { id: string; text: string }[];
+  /** Overview pages: full width, no section list. */
+  wide?: boolean;
+  prev?: Link | null;
+  next?: Link | null;
+}
+/** The section list shows from this many sections up. */
+const TOC_MIN_SECTIONS = 3;
+const { sections = [], wide = false, prev, next } = Astro.props;
+const showToc = !wide && sections.length >= TOC_MIN_SECTIONS;
+const cls = ["docs container", wide ? "docs--wide" : null, showToc ? "docs--toc" : null].filter(Boolean).join(" ");
+---
+<div class={cls}>
+<div class="docs__main">
+<slot />
+<Pager prev={prev} next={next} />
+</div>
+{showToc && <Toc sections={sections} />}
+</div>

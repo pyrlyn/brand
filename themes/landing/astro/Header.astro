@@ -1,0 +1,45 @@
+---
+// Site header: logo, links, search, theme toggle, GitHub and the main button. Slots: "menu" (a Menu, first in the
+// list) and "search" (a Search). With `collapse` it folds into a strip after --header-autohide (product and docs pages).
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { CHEVRON_UP } from "../lib/icons.ts";
+interface Link { href: string; label: string }
+interface Props {
+  home: string;
+  links: Link[];
+  github?: Link;
+  /** Main button; `icon` replaces its label on narrow screens. */
+  cta?: Link & { icon: string };
+  collapse?: boolean;
+}
+const { home, links, github, cta, collapse = false } = Astro.props;
+const ICON_SIZE = 18;
+---
+<header class={collapse ? "nav tw:max-[459px]:px-2! nav--auto" : "nav tw:max-[459px]:px-2!"} data-nav-auto={collapse ? "" : undefined}>
+{collapse && (
+<div class="nav__peek" data-nav-peek="">
+<div class="nav__peek-pill glass">
+<Logo href={home} />
+<button class="nav__peek-btn" type="button" aria-label="Show menu" aria-expanded="false" data-nav-pin=""><Fragment set:html={CHEVRON_UP} /></button>
+</div>
+</div>
+)}
+<div class="nav__inner tw:max-[459px]:gap-2! tw:max-[459px]:pl-3! tw:max-[359px]:gap-1!">
+<Logo href={home} />
+<nav aria-label="Primary">
+<ul class="nav__links">
+{Astro.slots.has("menu") && <li class="menu"><slot name="menu" /></li>}
+{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+</ul>
+</nav>
+<div class="nav__actions">
+<slot name="search" />
+<ThemeToggle />
+{github && <a href={github.href} class="nav__gh" aria-label={github.label} title={github.label}><Icon name="github" size={ICON_SIZE} /></a>}
+{cta && <a href={cta.href} class="btn btn--primary nav__cta tw:max-[459px]:px-4! tw:max-[359px]:px-3!"><span class="nav__cta-icon" aria-hidden="true"><Icon name={cta.icon} size={ICON_SIZE} /></span><span class="nav__cta-label">{cta.label}</span></a>}
+{collapse && <button class="nav__peek-btn nav__unpin" type="button" aria-label="Hide menu" data-nav-pin=""><Fragment set:html={CHEVRON_UP} /></button>}
+</div>
+</div>
+</header>
