@@ -1,0 +1,51 @@
+/* ---------- Fallbacks: no blur, reduced transparency, reduced motion, forced colors ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .btn--glass, .nav__inner {
+    background: var(--surface-opaque);
+  }
+  .tier--featured {
+    background: linear-gradient(180deg, color-mix(in oklch, var(--accent) 14%, var(--surface-opaque)), var(--surface-opaque));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .btn--glass, .nav__inner, .copy {
+    background: var(--surface-opaque);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .tier--featured {
+    background: linear-gradient(180deg, color-mix(in oklch, var(--accent) 14%, var(--surface-opaque)), var(--surface-opaque));
+  }
+  .mesh__blob {
+    opacity: .5;
+  }
+  .stage__art {
+    opacity: .7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .stage__tilt {
+    transform: none;
+  }
+  .layer {
+    translate: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .glass, .btn, .copy, .faq__item {
+    border: 1px solid CanvasText;
+  }
+  .gradient-text {
+    color: CanvasText;
+    background: none;
+  }
+}
+

@@ -1,0 +1,8 @@
+---
+// Numbered commands with copy buttons, for the head of a docs overview. Needs DOCS_CSS on the page.
+import { docCodeBlock } from "../lib/code-block.ts";
+interface Props { label: string; rows: { label: string; cmd: string }[] }
+const { label, rows } = Astro.props;
+const DIGITS = 2;
+---
+<ol class="cmdstrip glass glass--thick" aria-label={label}>{rows.map((r, i) => <li class="cmdstrip__row"><span class="cmdstrip__n" aria-hidden="true">{String(i + 1).padStart(DIGITS, "0")}</span><span class="cmdstrip__label">{r.label}</span><Fragment set:html={docCodeBlock(r.cmd, "bash")} /></li>)}</ol>

@@ -2,8 +2,26 @@
 
 ## Unreleased
 
+The landing theme becomes the shared theme of the Pyrlyn sites: everything a site needs to look and behave like
+pyrlyn.dev now comes from this package.
+
+### Added
+
+- `landing/site.css`: the whole theme in one file, with the light theme, layout, navigation, sections, motion and search
+  that lived only in the landing. `landing/docs.css`, `landing/support.css` and `landing/team.css` are its page styles.
+- `landing/astro/*`: Astro components for the page shell, header, menu, footer, sections, docs, support, team and error
+  pages. `landing/lib/*` and `landing/scripts/*`: their helpers and browser scripts, started by `initSite()`.
+- Tokens `--header-autohide` and `--nav-strip`.
+
+### Changed
+
+- `--font-sans` in `landing/tokens.css` names Satoshi, the font the landing uses, instead of Inter. A site that loads
+  Inter itself sets `--font-sans` after the import.
+- `.brand` in `landing/components.css` no longer wraps.
+
 ### Fixed
 
+- The fields of the support form show the theme's focus ring. They read an undefined variable and showed none.
 - `pyrlyn-brand-copy --favicon` accepts image files only: `--favicon pyrlyn/README.md` wrote the README to
   `<dest>/favicon.md`. A favicon name that links to a file that is not an image is refused too.
 - `pyrlyn-brand-copy` checks every set name before it copies anything, so `pyrlyn-brand-copy public pyrlyn typo`

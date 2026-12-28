@@ -16,7 +16,8 @@ flowchart LR
   tokens[base/tokens.json] --> build[build.mjs]
   comps[base/components/components.css] --> build
   mailune[brands/mailune/tokens.json + logo/] --> build
-  landing[themes/landing/*.css] --> build
+  landing[themes/landing CSS] --> build
+  parts[themes/landing astro, lib, scripts] --> exports
   logos[logo/pyrlyn, logo/listepo] --> build
   build --> dist[dist/]
   dist --> exports[package.json exports]
@@ -35,11 +36,27 @@ flowchart LR
 | `base/components/components.css` | `dist/base/components.css` | generated |
 | `brands/mailune/tokens.json` | `dist/brands/mailune/tokens.css`, `tokens.resolved.json` | generated |
 | `brands/mailune/logo/`, `logo/png/` | `dist/brands/mailune/logo/` | copied, flattened |
-| `themes/landing/` | `dist/landing/` | copied byte for byte |
+| `themes/landing/tokens.css`, `components.css` | `dist/landing/` | copied byte for byte |
+| both files and `themes/landing/site/` | `dist/landing/site.css` | joined in the order of `SITE_PARTS` |
+| `themes/landing/site/{docs,support,team}.css` | `dist/landing/` | copied with a header |
 | `logo/pyrlyn/`, `logo/listepo/` | `dist/logo/pyrlyn/`, `dist/logo/listepo/` | copied byte for byte |
 
 Fonts and UI icons are not copied: the exports `base/fonts/*`, `base/icons/*` and the v0.2.0
-aliases `fonts/*` and `icons/ui/*` point at the files in `base/`.
+aliases `fonts/*` and `icons/ui/*` point at the files in `base/`. The Astro components, helpers and
+browser scripts of the site theme are not built either: `landing/astro/*`, `landing/lib/*` and
+`landing/scripts/*` point at the sources, and the consumer's Astro build compiles them.
+
+## The site theme
+
+One stylesheet carries the theme, and the order of its parts is the cascade: tokens, reset and
+background, components, page parts, then motion, search, the light theme and the wide-screen rules.
+`SITE_PARTS` in `build.mjs` holds that order, and the build fails when a file in
+`themes/landing/site/` is in no bundle. A site adds its own CSS after the bundle; `docs.css` and the
+other page styles come last.
+
+The components take data and URLs as props. They import only files of this package, so product
+data, routes and analytics stay in the site. `SiteShell` inlines the minified CSS, so first paint
+needs no stylesheet request.
 
 ## The base layer
 

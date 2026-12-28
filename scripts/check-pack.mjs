@@ -14,6 +14,8 @@ export const IMPORT_PATHS = [
   "base/fonts/IBMPlexMono-Regular.woff2", "base/icons/ui/calls.svg", "package.json",
   // used by the landing
   "landing/tokens.css", "landing/components.css",
+  "landing/site.css", "landing/docs.css", "landing/support.css", "landing/team.css",
+  "landing/astro/SiteShell.astro", "landing/lib/css.ts", "landing/scripts/site.ts",
   "logo/pyrlyn/pyrlyn-lockup-on-dark.svg", "logo/pyrlyn/pyrlyn-mark-on-dark.svg", "logo/listepo/listepo-favicon.svg",
   // legacy base aliases (v0.2.0 paths)
   "fonts.css", "fonts/IBMPlexMono-Regular.woff2", "icons/ui/calls.svg",

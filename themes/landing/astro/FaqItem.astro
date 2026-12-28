@@ -1,0 +1,6 @@
+---
+// One question; the answer is the default slot. Wrap the items in <div class="faq"> (docs: "faq faq--docs").
+interface Props { question: string }
+const { question } = Astro.props;
+---
+<details class="faq__item glass"><summary>{question}</summary><div class="faq__body"><slot /></div></details>

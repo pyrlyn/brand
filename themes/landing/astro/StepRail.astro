@@ -1,0 +1,10 @@
+---
+// Vertical list of steps with optional commands. Needs DOCS_CSS on the page.
+import { docCodeBlock } from "../lib/code-block.ts";
+interface Props {
+  /** `html` is trusted markup, for example rendered Markdown. */
+  steps: { title: string; html: string; cmd?: string }[];
+}
+const { steps } = Astro.props;
+---
+<ol class="rail">{steps.map((s, i) => <li class="rail__step" style={`--i:${i}`}><span class="rail__n" aria-hidden="true">{`${i + 1}`}</span><div class="rail__body"><h3 class="h3">{s.title}</h3><p set:html={s.html} />{s.cmd && <Fragment set:html={docCodeBlock(s.cmd, "bash")} />}</div></li>)}</ol>

@@ -1,0 +1,102 @@
+/* ---------- Container, sections, grids and cards ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--s-5);
+}
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--s-6);
+  }
+}
+.container--narrow {
+  max-width: 880px;
+}
+.section {
+  padding-block: var(--s-9);
+}
+@media (min-width: 1024px) {
+  .section {
+    padding-block: var(--s-10);
+  }
+}
+.section--tight {
+  padding-block: var(--s-8);
+}
+.section__head {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 680px;
+  margin-bottom: var(--s-7);
+}
+.section__head--center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+.section__head .lead {
+  font-size: var(--fs-lg);
+}
+.grid {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+.grid > *, .install-grid > *, .usage > *, .pricing > *, .hero > *, .stats > * {
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .grid {
+    gap: var(--s-5);
+  }
+  .grid--2, .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+}
+@media (min-width: 768px) {
+  .card {
+    padding: var(--s-6);
+  }
+}
+.card p {
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--muted);
+}
+.card--lift {
+  transition: translate .2s ease-out, box-shadow .2s ease-out;
+}
+.card--lift:hover {
+  translate: 0 -2px;
+  box-shadow: var(--glass-edge), var(--shadow-3), 0 0 0 1px color-mix(in oklch, var(--card-accent, var(--accent)) 32%, transparent);
+}
+
+/* ---------- Four columns ---------- */
+.grid--4 {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+

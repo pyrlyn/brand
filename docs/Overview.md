@@ -17,8 +17,8 @@ published to the npm registry: consumers install it from git at a tag.
   brand must fill, IBM Plex Mono, nine UI icons and plain-CSS components with the `.pyr-` prefix.
   The base defines no colours.
 - The **Pyrlyn company logo** (`logo/pyrlyn/`) and the legacy `logo/listepo/` path.
-- The **landing web theme** (`themes/landing/`): hand-written CSS tokens and components with the
-  landing's own names (`--accent`, `--bg`, `.glass`, `.btn` and others).
+- The **site theme** (`themes/landing/`): the CSS, browser scripts and Astro components of the Pyrlyn
+  sites, dark and light, with the theme's own names (`--accent`, `--bg`, `.glass`, `.btn` and others).
 - The **Mailune brand pack** (`brands/mailune/`): the one product brand that is built in this
   repository.
 - A build script (`build.mjs`) that writes `dist/`, and the `pyrlyn-brand-copy` command that
@@ -29,7 +29,7 @@ published to the npm registry: consumers install it from git at a tag.
 - Product brand packs. A product keeps its brand in a `brand/` folder of its own repository, pins
   this package, extends `base/tokens.json` and fills the colour roles. The root README lists the
   packs that moved out in v0.4.0.
-- Websites that use the landing theme or the Pyrlyn logo.
+- Websites that use the site theme or the Pyrlyn logo. The landing is one of them.
 
 ## Current state
 

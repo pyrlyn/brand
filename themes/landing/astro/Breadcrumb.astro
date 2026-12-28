@@ -1,0 +1,11 @@
+---
+// Breadcrumb: links, then the current place as text.
+interface Props {
+  links: { href: string; label: string }[];
+  here: string;
+  /** `here` names this very page, not its section. */
+  isPage?: boolean;
+}
+const { links, here, isPage = false } = Astro.props;
+---
+<nav class="breadcrumb" aria-label="Breadcrumb">{links.map((l) => <Fragment><a href={l.href}>{l.label}</a><span aria-hidden="true">/</span></Fragment>)}<span aria-current={isPage ? "page" : undefined}>{here}</span></nav>

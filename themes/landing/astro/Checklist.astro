@@ -1,0 +1,8 @@
+---
+// List with check marks; items are plain text.
+import Icon from "./Icon.astro";
+interface Props { items: string[] }
+const { items } = Astro.props;
+const ICON_SIZE = 16;
+---
+<ul class="checklist">{items.map((x) => <li><Icon name="check" size={ICON_SIZE} />{` ${x}`}</li>)}</ul>

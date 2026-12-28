@@ -1,0 +1,25 @@
+---
+// Groups of links as tiles packed without holes; the first group leads. Needs DOCS_CSS on the page.
+import { pack } from "../lib/bento.ts";
+interface Props { groups: { label: string; links: { href: string; label: string; summary?: string }[] }[] }
+const { groups } = Astro.props;
+const COLS_WIDE = 3;
+const COLS_NARROW = 2;
+/** A group with this many links gets a double-height tile or a two-column list. */
+const TALL_GROUP = 4;
+/** Links per tile, after the first tile, that show their summary. */
+const SUMMARIES_PER_TILE = 3;
+const width = (i: number) => (i === 0 ? 2 : 1);
+const wide = pack(groups.map((g, i): [number, number] => [width(i), i > 0 && g.links.length >= TALL_GROUP ? 2 : 1]), COLS_WIDE);
+const narrow = pack(groups.map((_, i): [number, number] => [width(i), 1]), COLS_NARROW);
+const tileClass = (i: number, count: number) =>
+  ["bento__tile glass shine", i === 0 ? "bento__tile--lead" : null, wide[i].w >= 2 && count >= TALL_GROUP ? "bento__tile--cols" : null].filter(Boolean).join(" ");
+---
+<ul class="bento" role="list">
+{groups.map((g, gi) => (
+<li class={tileClass(gi, g.links.length)} style={`--c3:span ${wide[gi].w};--r3:span ${wide[gi].h};--c2:span ${narrow[gi].w}`}>
+<p class="bento__label">{g.label}<span>{`${g.links.length} ${g.links.length === 1 ? "page" : "pages"}`}</span></p>
+<ul class="bento__list" role="list">{g.links.map((l, li) => <li><a href={l.href} class="bento__link"><strong>{l.label}<span aria-hidden="true">{" →"}</span></strong>{(gi === 0 || li < SUMMARIES_PER_TILE) && l.summary && <small>{l.summary}</small>}</a></li>)}</ul>
+</li>
+))}
+</ul>

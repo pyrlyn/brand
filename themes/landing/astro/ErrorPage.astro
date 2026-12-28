@@ -1,0 +1,7 @@
+---
+// Body of an error page: a large code, what happened and one way out. Use it in a SiteShell with noindex and no header.
+interface Props { code: number; title: string; text: string; home: string; homeLabel?: string }
+const { code, title, text, home, homeLabel = "Back to home" } = Astro.props;
+const SERVER_ERRORS_FROM = 500;
+---
+<section class={code >= SERVER_ERRORS_FROM ? "err err--500" : "err"} aria-labelledby="err-title"><p class="err__code" aria-hidden="true">{`${code}`}</p><h1 id="err-title">{title}</h1><p class="err__text">{text}</p><a href={home} class="btn btn--primary btn--lg">{homeLabel}</a></section>

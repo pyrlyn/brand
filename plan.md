@@ -2,7 +2,7 @@
 
 <https://github.com/pyrlyn/brand>
 
-Zero-dependency design-token package: `build.mjs` compiles the shared `base/` token layer plus `brands/{the token CLI,the package manager,the coding agent}` brandbooks into `dist/` CSS/JSON, ships fonts/logos/icons, and provides the `pyrlyn-brand-copy` CLI; integrity pinned by a CI-verified `SHA256SUMS`.
+Zero-dependency design-token package: `build.mjs` compiles the shared `base/` token layer, the Mailune brandbook in `brands/mailune` and the site theme in `themes/landing` into `dist/` CSS/JSON, ships fonts/logos/icons, and provides the `pyrlyn-brand-copy` CLI; integrity pinned by a CI-verified `SHA256SUMS`.
 
 | # | Status | Priority | Complexity | Readiness | Agent |
 | --- | --- | --- | --- | --- | --- |

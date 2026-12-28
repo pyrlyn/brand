@@ -1,0 +1,7 @@
+---
+// Previous and next page links.
+interface Link { href: string; label: string }
+interface Props { prev?: Link | null; next?: Link | null }
+const { prev, next } = Astro.props;
+---
+<nav class="pager" aria-label="Previous and next page">{prev ? <a href={prev.href} class="pager__link glass shine" rel="prev"><small>← Previous</small><strong>{prev.label}</strong></a> : <span></span>}{next && <a href={next.href} class="pager__link pager__link--next glass shine" rel="next"><small>Next →</small><strong>{next.label}</strong></a>}</nav>

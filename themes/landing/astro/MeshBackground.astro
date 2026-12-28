@@ -1,0 +1,5 @@
+---
+// The aurora mesh behind the page.
+const BLOBS = [1, 2, 3, 4, 5];
+---
+<div class="mesh" aria-hidden="true">{BLOBS.map((k) => <span class={`mesh__blob mesh__blob--${k}`}></span>)}<span class="mesh__grid"></span><span class="mesh__grain"></span></div>

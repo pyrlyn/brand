@@ -1,0 +1,12 @@
+---
+// Support form without a backend: it opens a prefilled GitHub issue in a new tab. Needs SUPPORT_CSS on the page.
+interface Props {
+  /** "New issue" URL of the repository that takes support requests. */
+  action: string;
+}
+const { action } = Astro.props;
+const SUBJECT_MAX = "200";
+const MESSAGE_MAX = "5000";
+const MESSAGE_ROWS = "8";
+---
+<form action={action} method="get" class="support-form" target="_blank"><label>Subject<input name="title" required maxlength={SUBJECT_MAX}></label><label>Message<textarea rows={MESSAGE_ROWS} name="body" required maxlength={MESSAGE_MAX}></textarea></label><button class="btn btn--primary" type="submit">Open issue on GitHub</button></form>

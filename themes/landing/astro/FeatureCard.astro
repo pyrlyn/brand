@@ -1,0 +1,12 @@
+---
+// Card with an icon, a title and text (default slot). Use it in <ul class="grid grid--3"> or grid--4.
+import Icon from "./Icon.astro";
+interface Props {
+  icon: string;
+  title: string;
+  /** Lift on hover, with the larger feature layout. */
+  lift?: boolean;
+}
+const { icon, title, lift = false } = Astro.props;
+---
+<li class={lift ? "card glass shine card--lift feature" : "card glass shine"}><span class="icon" aria-hidden="true"><Icon name={icon} /></span><h3 class="h3">{title}</h3><p><slot /></p></li>

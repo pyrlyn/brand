@@ -1,0 +1,90 @@
+---
+// The page shell: head (SEO tags, theme, font, inline CSS), skip link, background, main, copy feedback.
+// Slots: "head" (analytics and other head tags), "header", default (page content), "footer", "scripts" (the site bundle).
+import CopyToast from "./CopyToast.astro";
+import MeshBackground from "./MeshBackground.astro";
+import { SITE_CSS } from "../lib/css.ts";
+import { FONT_FACE_CSS, FONT_URL, INTRO_SCRIPT, themeScript } from "../lib/head.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  siteName: string;
+  /** Page theme: sets --accent, --accent-2, --accent-light and --bg on <html>. */
+  theme: { key: string; accent: string; accent2: string; accentLight: string; bg: string };
+  /** Absolute URL of the page; left out of the head for pages kept out of search results. */
+  canonical: string;
+  noindex?: boolean;
+  /** Open Graph type: "website" (default) or "article" for docs pages. */
+  ogType?: string;
+  /** Share card, 1200×630 JPEG, absolute URL. */
+  ogImage: string;
+  ogImageAlt?: string;
+  /** Serialized JSON-LD for the page. */
+  jsonLd?: string;
+  /** Site URL of the favicon set (logo/pyrlyn), without a trailing slash. */
+  faviconUrl: string;
+  sitemap?: string;
+  /** Reading pages (docs): no load entrance and no decorative loops. */
+  still?: boolean;
+  /** The site's own CSS, then page CSS such as DOCS_CSS; inlined after the theme. */
+  css?: string;
+  lang?: string;
+}
+
+const OG_IMAGE_WIDTH = "1200";
+const OG_IMAGE_HEIGHT = "630";
+const FAVICON_SIZES = [16, 32, 64];
+const { title, description, siteName, theme, canonical, noindex = false, ogType = "website", ogImage, ogImageAlt, jsonLd, faviconUrl, sitemap, still = false, css = "", lang = "en" } = Astro.props;
+const vars = `--accent:${theme.accent};--accent-dark:${theme.accent};--accent-2:${theme.accent2};--accent-light:${theme.accentLight};--bg:${theme.bg}`;
+---
+<!DOCTYPE html>
+<html lang={lang} style={vars} data-theme={theme.key} class={still ? "is-still" : undefined}>
+<head>
+<meta charset="utf-8">
+{!still && <script is:inline set:html={INTRO_SCRIPT} />}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="robots" content={noindex ? "noindex" : "index, follow, max-image-preview:large"}>
+{!noindex && <link rel="canonical" href={canonical}>}
+<meta property="og:type" content={ogType}>
+<meta property="og:site_name" content={siteName}>
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{!noindex && <meta property="og:url" content={canonical}>}
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content={OG_IMAGE_WIDTH}>
+<meta property="og:image:height" content={OG_IMAGE_HEIGHT}>
+{ogImageAlt && <meta property="og:image:alt" content={ogImageAlt}>}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+{ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt}>}
+{jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
+<script is:inline set:html={themeScript(theme.bg)} />
+<meta name="color-scheme" content="dark light" id="meta-color-scheme">
+<meta name="theme-color" content={theme.bg} id="meta-theme-color">
+<link href={`${faviconUrl}/pyrlyn-favicon.svg`} rel="icon" type="image/svg+xml">
+{FAVICON_SIZES.map((s) => <link href={`${faviconUrl}/pyrlyn-favicon-${s}.png`} rel="icon" type="image/png" sizes={`${s}x${s}`}>)}
+<link href={`${faviconUrl}/pyrlyn-apple-touch-icon.png`} rel="apple-touch-icon">
+{sitemap && <link href={sitemap} rel="sitemap" type="application/xml">}
+<link href="https://cdn.fontshare.com" rel="preconnect" crossorigin="">
+<link href={FONT_URL} rel="preload" type="font/woff2" as="font" crossorigin="">
+<style is:inline set:html={FONT_FACE_CSS} />
+<slot name="head" />
+<style is:inline set:html={SITE_CSS + css} />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<MeshBackground />
+<slot name="header" />
+<main class="tw:overflow-x-clip" id="main" tabindex="-1"><slot /></main>
+<slot name="footer" />
+<CopyToast />
+<slot name="scripts" />
+</body>
+</html>

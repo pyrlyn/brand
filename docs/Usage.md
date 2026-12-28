@@ -30,7 +30,9 @@ All paths start with `@pyrlyn/brand/` and are defined by `exports` in
 | `base/tokens.json` | the DTCG source |
 | `base/tokens.resolved.json` | `dist/base/tokens.resolved.json` |
 | `base/fonts/*`, `base/icons/*` | the files in `base/` |
-| `landing/tokens.css`, `landing/components.css` | `dist/landing/` |
+| `landing/site.css`, `landing/docs.css`, `landing/support.css`, `landing/team.css` | `dist/landing/` |
+| `landing/tokens.css`, `landing/components.css` | `dist/landing/`, the two basic parts of `site.css` |
+| `landing/astro/*`, `landing/lib/*`, `landing/scripts/*` | the sources in `themes/landing/` |
 | `brands/mailune/tokens.css`, `brands/mailune/tokens.resolved.json` | `dist/brands/mailune/` |
 | `brands/mailune/tokens.json` | the Mailune source |
 | `brands/mailune/logo/*` | `dist/brands/mailune/logo/` |
@@ -63,15 +65,21 @@ A product that keeps its own brand follows the steps in the root
 `@pyrlyn/brand/base/tokens.json`, fill the core roles for each theme and import the base CSS from
 the package instead of copying it.
 
-## The landing theme
+## The site theme
 
-```css
-@import "@pyrlyn/brand/landing/tokens.css";
-@import "@pyrlyn/brand/landing/components.css";
-```
+An Astro site wraps each page in `SiteShell`, fills its slots with `Header` and `Footer`, and calls
+`initSite()` from its script; the [README](../README.md#reuse-in-another-site) has a full page.
 
-The README gives the import order: tokens, then the page reset and background, then the
-components, then page layout CSS. The theme does not ship fonts.
+- Set the page colours with the `theme` prop. A product page passes its own accent.
+- Pass the site's own CSS, then the page styles, in the `css` prop:
+  `css={OWN_CSS + DOCS_CSS}` with `DOCS_CSS` from `@pyrlyn/brand/landing/lib/css.ts`.
+- Copy the favicons with `pyrlyn-brand-copy public pyrlyn` and pass their URL as `faviconUrl`.
+- `Picture` reads the art from the site's `public/images/` and renders nothing when a file is missing.
+- The build needs Astro, because the package ships the components as sources. The package itself
+  declares no dependencies.
+
+A site without Astro imports `landing/site.css` and writes the same class names. `SiteShell` loads
+Satoshi from the Fontshare CDN; a site without it loads the font itself.
 
 ## Logos in a bundler
 

@@ -12,7 +12,7 @@ tags:
 - Brandbooks (only their deltas) live with each product: the token CLI,
   the package manager, the coding agent
   (`brand/` in each product repo). [[brands/mailune/DESIGN|Mailune]] is built in this repo.
-- Landing web theme: [`themes/landing/`](themes/landing/) (see README).
+- Site theme: [`themes/landing/`](themes/landing/), dark and light, with Satoshi as the font (see README).
 
 ## Pyrlyn logo
 

@@ -41,14 +41,23 @@ this folder is missing.
 
 ## `themes/landing/`
 
-`tokens.css` and `components.css` of the landing web theme. Hand-written and copied unchanged to
-`dist/landing/`. The names are the landing's own, not `--pyr-*`.
+The theme of the Pyrlyn sites. The names are the theme's own, not `--pyr-*`.
+
+- `tokens.css`, `components.css`: copied unchanged to `dist/landing/`, and part of `site.css`.
+- `site/`: the rest of the CSS, one file per part. `docs.css`, `support.css` and `team.css` are for
+  single pages; all others go into `dist/landing/site.css`.
+- `astro/`: one Astro component per file. The README groups them by use.
+- `lib/`: what the components need. `css.ts` (the minified stylesheets), `head.ts` (theme and intro
+  scripts, font), `code-block.ts`, `icons.ts`, `logo.ts`, `html.ts`, `bento.ts` (tile packing) and
+  `minify.ts`. `css.ts` and `logo.ts` use Vite's `?raw` imports and load only in a Vite build.
+- `scripts/`: browser behaviour. `site.ts` exports `initSite`, which starts all of it; the other
+  files can be used one by one.
 
 ## `build.mjs`
 
 Generates `dist/`. Run as a script it writes the files, or with `--check` it compares them. It
 also exports the helpers the tests use: `tokens`, `hexToRgb`, `rgbChannels`, `bezier`,
-`lineHeight`, `family`, `isRole` and `withFallbacks`. Depends on `scripts/cli.mjs` and Node's
+`lineHeight`, `family`, `isRole` and `withFallbacks`, and the bundle order `SITE_PARTS`. Depends on `scripts/cli.mjs` and Node's
 standard library only.
 
 ## `bin/pyrlyn-brand-copy.mjs`
@@ -70,7 +79,7 @@ destination folder. Exports `parseCopyArgs`, `selectSets`, `unknownSetMessage` a
 
 Tests for Node's built-in runner: the pure helpers of `build.mjs` (`build.test.mjs`), the pack
 check (`check-pack.test.mjs`), the argument parsing of the copy command (`copy-args.test.mjs`),
-the copy command run as a process (`copy-cli.test.mjs`), the command run from a packed tarball
+the site theme (`landing-theme.test.mjs`), the copy command run as a process (`copy-cli.test.mjs`), the command run from a packed tarball
 (`packed-cli.test.mjs`), text contrast of the Mailune theme (`contrast.test.mjs`), and the
 option handling, copied files and focus ring (`qa-sweep-regression.test.mjs`).
 

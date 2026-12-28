@@ -4,9 +4,9 @@ If an AGENTS.md or CLAUDE.md exists higher in the tree, follow it too. On confli
 
 Zero-dependency token package. `node build.mjs` regenerates `dist/` from `base/tokens.json`. Product packs (the token CLI, the package manager, the coding agent) live in each product repo and extend this base. Do not edit `dist/` by hand. `node build.mjs --check` fails when `dist/` is stale, when a file in `dist/` is no longer produced, or when an `exports` or `bin` target is missing.
 
-`npm test` runs Node's built-in test runner on the pure decisions in `build.mjs`, `bin/pyrlyn-brand-copy.mjs`, and `scripts/check-pack.mjs`. Importing those modules must not rewrite `dist/` or copy logos. Do not snapshot `dist/`.
+`npm test` runs Node's built-in test runner on the pure decisions in `build.mjs`, `bin/pyrlyn-brand-copy.mjs`, and `scripts/check-pack.mjs`. It also tests the site theme in `themes/landing/`, which is the source for every Pyrlyn site: components take props and import only files of this package. Importing the modules must not rewrite `dist/` or copy logos. Do not snapshot `dist/`.
 
-`package.json` allows Node >= 18. CI pins Node 22. The package has no dependencies. `import.meta.resolve` in `scripts/check-pack.mjs` needs Node >= 18.19.
+`package.json` allows Node >= 18. CI uses Node 26, and the tests need Node >= 22.18 because they import TypeScript sources. The package has no dependencies. `import.meta.resolve` in `scripts/check-pack.mjs` needs Node >= 18.19.
 
 ## Commands
 

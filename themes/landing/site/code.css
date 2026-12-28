@@ -1,0 +1,246 @@
+/* ---------- Code blocks and copy buttons ---------- */
+.codeblock {
+  position: relative;
+}
+.code {
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre;
+  padding: var(--s-4) var(--s-5);
+  padding-right: 96px;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, rgb(0 0 0 / .35), rgb(0 0 0 / .5));
+  box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 rgb(255 255 255 / .04);
+  font-size: .8125rem;
+  line-height: 1.75;
+  color: var(--fg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
+}
+.code:focus-visible {
+  border-radius: var(--r-md);
+}
+.codeblock:has(.copy:not([hidden]))::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 120px;
+  pointer-events: none;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: linear-gradient(90deg, transparent, rgb(10 12 17 / .92) 55%);
+}
+.codeblock .copy {
+  z-index: 1;
+}
+.tok-p {
+  color: var(--accent);
+  user-select: none;
+}
+.tok-c {
+  color: var(--subtle);
+}
+.copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--glass-fill), rgb(20 24 34 / .9);
+  box-shadow: var(--glass-edge);
+  transition: color .2s, background-color .2s;
+}
+.copy:hover {
+  color: var(--fg-strong);
+}
+.copy[data-state="copied"] {
+  color: var(--ok);
+}
+.copy[hidden] {
+  display: none;
+}
+@media (hover: hover) {
+  .codeblock .copy, .codeblock::after {
+    opacity: 0;
+    transition: opacity .15s ease-out;
+  }
+  .codeblock .copy {
+    transition: opacity .15s ease-out, color .18s ease-out, background-color .18s ease-out, scale .12s ease-out;
+  }
+  .codeblock:hover .copy, .codeblock:focus-within .copy, .codeblock .copy[data-state="copied"], .codeblock:hover::after, .codeblock:focus-within::after, .codeblock:has(.copy[data-state="copied"])::after {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .codeblock:has(.copy:not([hidden])) {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .codeblock:has(.copy:not([hidden])) .code {
+    flex: 1;
+    min-width: 0;
+    padding-right: var(--s-5);
+  }
+  .codeblock:has(.copy:not([hidden]))::after {
+    display: none;
+  }
+  .codeblock .copy {
+    position: static;
+    flex: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .codeblock .copy, .codeblock::after {
+    transition: none;
+  }
+}
+
+/* ---------- Caret ---------- */
+.caret {
+  display: inline-block;
+  width: .55em;
+  height: 1.1em;
+  vertical-align: -2px;
+  background: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Terminal window ---------- */
+.term {
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.term__body {
+  flex: 1;
+}
+.term__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 48px;
+  padding: var(--s-1) var(--s-2) var(--s-1) var(--s-4);
+  border-bottom: 1px solid var(--hairline);
+}
+.term__dots {
+  display: flex;
+  gap: 6px;
+}
+.term__dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .16);
+}
+.term__dots i:nth-child(1) {
+  background: #ff6b6b99;
+}
+.term__dots i:nth-child(2) {
+  background: #ffcc6699;
+}
+.term__dots i:nth-child(3) {
+  background: #5ee39a99;
+}
+.term__title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  margin-right: auto;
+}
+.term__ctl {
+  min-height: 36px;
+  min-width: 44px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-full);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--muted);
+  background: rgb(255 255 255 / .06);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  position: relative;
+}
+.term__ctl::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.term__ctl:hover {
+  color: var(--fg-strong);
+}
+.term__ctl:focus-visible {
+  border-radius: var(--r-full);
+}
+.term__ctl[hidden] {
+  display: none;
+}
+.term__body {
+  margin: 0;
+  padding: var(--s-5);
+  min-height: 300px;
+  overflow-x: auto;
+  font-size: .8125rem;
+  line-height: 1.8;
+  color: var(--fg);
+  background: linear-gradient(180deg, rgb(0 0 0 / .25), rgb(0 0 0 / .45));
+  scrollbar-width: thin;
+}
+.term__line {
+  display: inline;
+}
+.term__line--note {
+  color: var(--subtle);
+}
+.term__line--out {
+  color: color-mix(in oklch, var(--accent) 45%, var(--fg));
+}
+.term__line[data-hide] {
+  visibility: hidden;
+}
+.term__cursor {
+  display: inline-block;
+  width: .55em;
+  height: 1.15em;
+  vertical-align: -3px;
+  background: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+.term__cap {
+  padding: var(--s-3) var(--s-5);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--fs-xs);
+  color: var(--subtle);
+}
+
+/* ---------- Copy button press ---------- */
+.copy {
+  transition: color .18s ease-out, background-color .18s ease-out, scale .12s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy:active {
+    scale: .96;
+  }
+}
+
