@@ -99,14 +99,15 @@ pyrlyn-brand-copy <dest> [set ...] [--favicon <set>/<file>]
   `dist/logo/` and every brand in `dist/brands/` that has a `logo/` folder. At this version that
   is `pyrlyn`, `listepo` and `mailune`. With no set named, all of them are copied.
 - `--favicon <set>/<file>`: also copies that file to `<dest>/favicon` with the source file's
-  extension. The file must be a regular file inside the set's folder.
+  extension. The file must be an image file (a regular file inside the set's folder).
 
 - `--help`, `-h`: prints the usage line and copies nothing.
 
 Only image files are copied; a `README.md` next to them stays behind. The command prints the
 number of files copied. It exits with status 2 when the destination or the `--favicon` value is
 missing or an option is unknown, and with status 1 for an unknown set, an invalid or missing
-favicon file, a destination it cannot write to, or when there is nothing to copy.
+favicon file, a destination it cannot write to, or when there is nothing to copy. Every set
+name is checked before the first file is copied.
 
 Run it from the site's own scripts and git-ignore the output:
 
