@@ -160,8 +160,9 @@ postinstall hook) and git-ignore the output:
 }
 ```
 
-`pyrlyn-brand-copy <dest> [set ...] [--favicon <set>/<file>]`: sets are `pyrlyn` and `listepo`
-(default: both); `--favicon` also writes `<dest>/favicon.svg`. Product logos (the token CLI, the package manager, the coding agent) are no
+`pyrlyn-brand-copy <dest> [set ...] [--favicon <set>/<file>]`: sets are `pyrlyn`, `listepo` and `mailune`
+(default: all); only image files are copied. `--favicon` also writes `<dest>/favicon.svg` (or `.png`, by the
+source extension) and accepts an image file only. Product logos (the token CLI, the package manager, the coding agent) are no
 longer sets here; they live in each product's `brand/logo/`.
 
 To update: tag a new version here (`git tag vX.Y.Z && git push origin vX.Y.Z`), then in the site run

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `pyrlyn-brand-copy --favicon` accepts image files only: `--favicon pyrlyn/README.md` wrote the README to
+  `<dest>/favicon.md`. A favicon name that links to a file that is not an image is refused too.
+- `pyrlyn-brand-copy` checks every set name before it copies anything, so `pyrlyn-brand-copy public pyrlyn typo`
+  no longer leaves `public/pyrlyn/` behind when it fails.
+
 ## v0.6.0 (2026-12-23)
 
 Changes since the `v0.5.0` tag. A brand that sets `accent-hover` must set it in every theme.
