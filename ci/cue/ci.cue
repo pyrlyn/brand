@@ -78,7 +78,7 @@ workflows: ci: {
 			}]
 		}
 
-		// jactionlint (https://github.com/jdx/jactionlint) with .github/jactionlint.yaml (default
+		// arbitre (https://github.com/jdx/arbitre) with .github/arbitre.yaml (default
 		// profile, `baseline: auto`). shellcheck comes from the runner image.
 		jactionlint: {
 			if:                pipeline.#NotDraft
@@ -95,10 +95,10 @@ workflows: ci: {
 				uses: shared.#Actions.mise.ref
 				with: {
 					version:      "2026.12.14"
-					install_args: "github:jdx/jactionlint@2.0.2"
+					install_args: "github:jdx/arbitre@3.2.0"
 				}
 			}, {
-				run: "jactionlint --color"
+				run: "arbitre --color"
 			}, {
 				if:   "failure()"
 				uses: pipeline.#Uses.stopRun
