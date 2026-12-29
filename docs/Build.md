@@ -13,7 +13,7 @@ tags:
   `import.meta.resolve`, which needs Node 18.19 or newer. The CI workflow installs Node 26.
 - **npm.** Only to run the scripts in `package.json`. The package has no dependencies, so there
   is nothing to install.
-- **mise** pins the workflow lint tools in [`mise.toml`](../mise.toml): jactionlint, hk and
+- **mise** pins the workflow lint tools in [`mise.toml`](../mise.toml): arbitre, hk and
   shellcheck. [toolchain.md](../toolchain.md) lists every program and why it is here.
 
 ## Build
@@ -54,13 +54,13 @@ newer.
 ## Lint
 
 ```sh
-mise x -- jactionlint                  # lint workflows, composite actions, dependabot.yml
-mise x -- jactionlint --baseline-write # refresh the baseline after fixing findings
+mise x -- arbitre                  # lint workflows, composite actions, dependabot.yml
+mise x -- arbitre --baseline-write # refresh the baseline after fixing findings
 mise x -- hk install --mise            # install the pre-push hook once per clone
 ```
 
-[`hk.pkl`](../hk.pkl) runs jactionlint as a `pre-push` hook. `.github/jactionlint.yaml` applies
-the default profile and the baseline in `.github/jactionlint-baseline.json`.
+[`hk.pkl`](../hk.pkl) runs arbitre as a `pre-push` hook. `.github/arbitre.yaml` applies
+the default profile and the baseline in `.github/arbitre-baseline.json`.
 
 ## What CI runs
 
@@ -74,7 +74,7 @@ outcome of that run to the commit.
 The jobs run in this order, and a failure stops the rest:
 
 1. `dist`: `node build.mjs --check`, then `sha256sum -c SHA256SUMS --quiet`. Next to it
-   `jactionlint` lints the workflows.
+   `arbitre` lints the workflows.
 2. `build`: `npm test`, then `npm pack --dry-run --json` and `node scripts/check-pack.mjs` on its
    output.
 3. `sonar`: the SonarCloud scan in
