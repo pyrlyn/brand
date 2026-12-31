@@ -13,6 +13,7 @@ Map of the notes in this vault. The vault root is the repository root; new notes
 
 - [[Overview]]: what the package is, who uses it and what state it is in.
 - [[Usage]]: installing the package, import paths and the `pyrlyn-brand-copy` command.
+- [[remaining-work|Remaining work]]: what is left to do, by priority.
 
 ## How it is built
 
